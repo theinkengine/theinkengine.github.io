@@ -2,7 +2,7 @@
 	"use strict";
 
 	var works = window.WORKS || [];
-	var ASSET_V = "20261123f";
+	var ASSET_V = "20261209a";
 	var grid = document.getElementById("works-grid");
 	var dialog = document.getElementById("works-lightbox");
 	var yearEl = document.getElementById("year");
@@ -111,6 +111,45 @@
 		return wrap.childNodes.length ? wrap : null;
 	}
 
+	function buildCommerce(work, lang) {
+		if (!work.onSale || !work.price || !work.listPrice) { return null; }
+		var wrap = document.createElement("div");
+		wrap.className = "work-commerce";
+		var label = document.createElement("span");
+		label.className = "work-sale-label";
+		label.textContent = dict("sale_christmas", lang === "en" ? "Christmas Discount" : "Descuento de Navidad");
+		var price = document.createElement("p");
+		price.className = "work-price";
+		var oldPrice = document.createElement("span");
+		oldPrice.className = "work-price__old";
+		oldPrice.textContent = pick(work.listPrice, lang);
+		oldPrice.setAttribute("aria-label", dict("price_original", lang === "en" ? "Original price" : "Precio original") + ": " + pick(work.listPrice, lang));
+		var nowPrice = document.createElement("span");
+		nowPrice.className = "work-price__now";
+		nowPrice.textContent = pick(work.price, lang);
+		nowPrice.setAttribute("aria-label", dict("price_final", lang === "en" ? "Final price" : "Precio final") + ": " + pick(work.price, lang));
+		price.appendChild(oldPrice);
+		price.appendChild(nowPrice);
+		wrap.appendChild(label);
+		wrap.appendChild(price);
+		return wrap;
+	}
+
+	function buildPalette(work, lang) {
+		if (!work.palette || !work.palette.length) { return null; }
+		var wrap = document.createElement("div");
+		wrap.className = "work-palette";
+		wrap.setAttribute("role", "img");
+		wrap.setAttribute("aria-label", dict("palette_label", lang === "en" ? "Artwork palette" : "Paleta de la obra") + ": " + work.palette.join(", "));
+		work.palette.forEach(function (color) {
+			var dot = document.createElement("span");
+			dot.className = "work-palette__dot";
+			dot.style.setProperty("--swatch", color);
+			wrap.appendChild(dot);
+		});
+		return wrap;
+	}
+
 	function srcset(base) {
 		return asset(base + "-480.webp") + " 480w, " + asset(base + "-960.webp") + " 960w, " + asset(base + "-1440.webp") + " 1440w";
 	}
@@ -180,12 +219,17 @@
 				cap.appendChild(details);
 			}
 
+			var commerce = buildCommerce(work, lang);
+			if (commerce) { cap.appendChild(commerce); }
+			var palette = buildPalette(work, lang);
+			if (palette) { cap.appendChild(palette); }
+
 			var acquire = document.createElement("button");
 			acquire.type = "button";
 			acquire.className = "work-acquire";
 			acquire.dataset.index = String(index);
 			acquire.setAttribute("aria-haspopup", "dialog");
-			acquire.textContent = dict("gallery_cta", lang === "en" ? "Ask about price" : "Consultar precio");
+			acquire.textContent = dict("gallery_cta", lang === "en" ? "Buy" : "Comprar");
 			if (CLOSED_STATUSES[work.status]) {
 				acquire.disabled = true;
 				acquire.classList.add("work-acquire--closed");
@@ -224,6 +268,10 @@
 		meta.className = "meta";
 		meta.textContent = detailsFor(work, lang, true);
 		caption.appendChild(meta);
+		var commerce = buildCommerce(work, lang);
+		if (commerce) { caption.appendChild(commerce); }
+		var palette = buildPalette(work, lang);
+		if (palette) { caption.appendChild(palette); }
 		var tagList = buildTags(work, lang);
 		if (tagList) { caption.appendChild(tagList); }
 		if (work.note) {

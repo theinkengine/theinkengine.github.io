@@ -1,7 +1,7 @@
 # The Ink Engine — índice operativo del sitio
 
 > Leer este archivo primero. Abrir después solo el archivo o la sección citada.
-> Última actualización: 2026-11-15 · Rama: `dev` · Bilingüe ES/EN, Diario (`blog/`), Galería (`gallery.html`) y About funcionando en local y HTTP.
+> Última actualización: 2026-12-09 · Rama: `dev` · Bilingüe ES/EN, Diario (`blog/`), Galería (`gallery.html`) y About funcionando en local y HTTP.
 
 ## 1. Repo y estado
 
@@ -9,14 +9,14 @@
 - Origen de referencia: copia local del sitio en la rama `main`.
 - Stack: HTML + CSS + JS estático, GitHub Pages, sin build.
 - Dominio: `theinkengine.art` (`CNAME`).
-- Estado: **landing + galería + programa + diario**. `index.html` contiene la landing (obra, estudio, series, híbrido, clases, encargos, contacto); `gallery.html` es la galería independiente con portada y 22 obras (20 numeradas provisionales + Faro y Saliendo a pescar); `program.html` es el temario de clases enlazado desde la sección Classes; `blog/` es el Diario/Journal con portada, índice de entradas fechadas y lectura individual. Portada/hero y contacto/banner aprobados; el resto de imágenes está pendiente de sustituir.
+- Estado: **landing + galería + programa + diario**. `index.html` contiene la landing (obra, estudio, series, híbrido, clases, encargos, contacto); `gallery.html` es la galería independiente con portada y 25 obras (20 numeradas provisionales + Faro, Saliendo a pescar, Veleros en la niebla, Granja y Flores silvestres); `program.html` es el temario de clases enlazado desde la sección Classes; `blog/` es el Diario/Journal con portada, índice de entradas fechadas y lectura individual. Portada/hero y contacto/banner aprobados; el resto de imágenes está pendiente de sustituir.
 
 ## 1.1 Páginas
 
 | Archivo | Uso |
 |---|---|
 | `index.html` | Landing (obra, estudio, series, híbrido, clases, encargos, contacto; sin galería) |
-| `gallery.html` | Galería independiente: portada y 22 obras (20 numeradas provisionales + Faro y Saliendo a pescar) desde `works-data.js`, lightbox y consulta de precio por obra |
+| `gallery.html` | Galería independiente: portada y 25 obras (20 numeradas provisionales + Faro, Saliendo a pescar, Veleros en la niebla, Granja y Flores silvestres) desde `works-data.js`, lightbox, precio publicado y formulario de compra |
 | `program.html` | Temario breve de 9 clases, enlazado desde Classes y CTA |
 | `blog/index.html` | Portada y índice del Diario/Journal; pinta las tarjetas desde `blog.js` |
 | `blog/AAAA-MM-DD-slug.html` | Entrada independiente: fecha, título, imagen, 2–3 párrafos y reflexión |
@@ -80,8 +80,9 @@ Regla completa en `AGENTS.md`.
 
 ## 4. JavaScript
 
-- `assets/js/works-data.js`: array `window.WORKS` (22 obras) con `src`, `w`, `h`, `year`, `title`, `alt`, `source`.
-- `assets/js/works.js`: construye `#works-grid`, gestiona `#works-lightbox` (prev/next/close/teclado) y usa variantes `-480/-960/-1440.webp` + `-960.jpg`.
+- `assets/js/works-data.js`: array `window.WORKS` (25 obras) con `src`, `w`, `h`, `year`, `title`, `alt`, `source`, `price`, `listPrice` y `palette`.
+- `assets/js/works.js`: construye `#works-grid`, gestiona `#works-lightbox` (prev/next/close/teclado), pinta precio publicado, descuento y paleta, y usa variantes `-480/-960/-1440.webp` + `-960.jpg`.
+- `assets/data/works-prices.csv`: lista privada de precios y descuentos; queda fuera de Git por `.gitignore` y no debe publicarse.
 - `assets/data/blog.js`: array `window.INK_BLOG` con las entradas del diario (metadatos + rutas relativas a `blog/`).
 - `assets/js/blog.js`: pinta el índice del diario, marca la entrada única, año, header con scroll y reveal.
 - `assets/data/translations.json` / `translations.js`: diccionarios es/en (246 claves por idioma, paridad exacta).
@@ -118,7 +119,7 @@ Opcional para no recortar obra: `images/sections/classes.jpg`, `commissions.jpg`
 - Medida ideal de films: 1080×1920, H.264/VP9, sin audio, 6–12 s, ≤ 4 MB.
 - Copy: transferencia manual (no filtro) + párrafo del lienzo (leer trama y tensión, no borrarlas; impresión en algodón y barniz a mano). Herramientas: Huion 16" 4K · heavy cotton canvas · hand varnish · archival print master.
 
-### Galería (20 obras, grid no montado)
+### Galería (25 obras)
 
 - Ahora `index.html` muestra una imagen de estudio y el aviso de galería; no existe `#works-grid`, así que `works.js` no pinta obras. El sistema queda listo para reactivarlo.
 - Nombres: `images/works/work-NN-480.webp`, `-960.webp`, `-1440.webp`, `-960.jpg` (lado largo).
@@ -155,7 +156,7 @@ Base: base de conocimiento local de opencode (fuera del repo).
 ## 8. QA y entorno (Windows)
 
 - Servidor local: `python -m http.server 8899` dentro del repo.
-- Galería: `#works-grid` debe pintar 22 obras desde `works-data.js`; el botón de cada obra debe abrir el diálogo con la obra y el precio “A consultar”.
+- Galería: `#works-grid` debe pintar 25 obras desde `works-data.js`; el botón de cada obra debe abrir el diálogo con la obra, su precio publicado y el formulario de compra.
 - Diario: `blog/index.html` debe pintar N tarjetas desde `blog.js` y la portada debe cargar; ES↔EN debe cambiar title, nav, alt y textos; la entrada debe mostrar imagen, reflexión y volver al índice.
 - Programa: comprobar que el script inline se ejecuta (no aparece código crudo al final) y que ES↔EN cambia el h1.
 - Capturas por sección: CDP con `Runtime.evaluate` + `scrollBehavior='auto'`.

@@ -18,7 +18,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/site.css?v=20261114a" />
-		<link rel="stylesheet" href="assets/css/gallery.css?v=20261123e" />
+		<link rel="stylesheet" href="assets/css/gallery.css?v=20261209b" />
 		<link rel="stylesheet" href="assets/css/lang.css?v=20261103a" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV3L4K3BGD"></script>
@@ -63,7 +63,7 @@
 				<div class="gallery-cover__content">
 					<p class="eyebrow" data-i18n="gallery_eyebrow">02 — Galería</p>
 					<h1 id="gallery-title" data-i18n="gallery_title">Máquinas que recuerdan, mares que insisten.</h1>
-					<p class="lede" data-i18n="gallery_page_lede">Hay un momento en que el hierro recuerda el agua y el papel empieza a sostenerlo. Estas son las obras que salieron del taller: originales en acuarela y tinta, fotografiados y medidos una por una. Las disponibles se consultan por precio y envío.</p>
+					<p class="lede" data-i18n="gallery_page_lede">Hay un momento en que el hierro recuerda el agua y el papel empieza a sostenerlo. Estas son las obras que salieron del taller: originales en acuarela y tinta, fotografiados y medidos una por una. Cada disponible muestra su precio y se compra directo desde su ficha.</p>
 				</div>
 			</section>
 
@@ -99,12 +99,12 @@
 		<dialog class="book-dialog" id="acquisition-dialog" aria-labelledby="acquisition-title">
 			<form class="book-form" id="acquisition-form" novalidate>
 				<div class="book-form__head">
-					<p class="eyebrow" data-i18n="acquisition_eyebrow">Consulta de obra</p>
-					<h2 id="acquisition-title" data-i18n="acquisition_title">Precio y disponibilidad</h2>
-					<p class="book-form__option" data-i18n="acquisition_lede">Completá tus datos y te respondo con el precio, las opciones de envío y el certificado de autenticidad. Sin compromiso: si la obra te interesa, después coordinamos la adquisición.</p>
+					<p class="eyebrow" data-i18n="acquisition_eyebrow">Compra de obra</p>
+					<h2 id="acquisition-title" data-i18n="acquisition_title">Comprar esta obra</h2>
+					<p class="book-form__option" data-i18n="acquisition_lede">Completá tus datos para coordinar el pago, el envío y el certificado de autenticidad.</p>
 					<p class="book-form__option"><span data-i18n="acquisition_work_label">Obra</span>: <strong id="acquisition-work-label"></strong></p>
-					<p class="book-form__option"><span data-i18n="acquisition_price_label">Precio</span>: <strong id="acquisition-price-value">A consultar</strong></p>
-					<p class="book-form__option" data-i18n="acquisition_price_note">Te respondo en 24 h con el precio final, el envío y las formas de pago.</p>
+					<p class="book-form__option"><span data-i18n="acquisition_price_label">Precio</span>: <strong id="acquisition-price-value">—</strong></p>
+					<p class="book-form__option" data-i18n="acquisition_price_note">El envío y las formas de pago se coordinan por correo.</p>
 					<p class="book-form__option" data-i18n="acquisition_more_photos">Antes de decidir, puedo enviarte más fotos o una toma nueva de esta obra: detalles, el reverso, otra luz. Pedímelo en el mensaje y te lo mando.</p>
 				</div>
 				<input type="checkbox" name="botcheck" id="acquisition-botcheck" class="book-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -131,11 +131,11 @@
 					</select>
 				</label>
 				<label class="book-field book-field--full">
-					<span data-i18n="acquisition_message">Consulta o instrucciones de envío</span>
+					<span data-i18n="acquisition_message">Compra o instrucciones de entrega</span>
 					<textarea name="message" rows="3" maxlength="1500"></textarea>
 				</label>
 				<div class="book-form__actions">
-					<button type="submit" class="button button--solid" id="acquisition-submit" data-i18n="acquisition_submit">Consultar precio</button>
+					<button type="submit" class="button button--solid" id="acquisition-submit" data-i18n="acquisition_submit">Comprar</button>
 					<button type="button" class="button" id="acquisition-cancel" data-i18n="book_cancel">Cancelar</button>
 				</div>
 				<p class="book-form__status" id="acquisition-status" role="status" aria-live="polite"></p>
@@ -170,10 +170,10 @@
 
 		<script src="assets/js/site-config.js?v=20261109b"></script>
 		<script src="assets/js/form-utils.js?v=20261111a"></script>
-		<script src="assets/data/translations.js?v=20261123h"></script>
+		<script src="assets/data/translations.js?v=20261209c"></script>
 		<script src="assets/js/lang.js?v=20261103a"></script>
-		<script src="assets/js/works-data.js?v=20261123f"></script>
-		<script src="assets/js/works.js?v=20261123f"></script>
+		<script src="assets/js/works-data.js?v=20261209b"></script>
+		<script src="assets/js/works.js?v=20261209b"></script>
 
 		<script type="module">
 			const head = document.querySelector(".site-head");
@@ -251,7 +251,7 @@
 
 				function priceLabel(work, lang) {
 					var price = work && pick(work.price, lang);
-					return price || text("acquisition_price_value", lang === "en" ? "On request" : "A consultar");
+					return price || text("acquisition_price_value", "—");
 				}
 
 				function refreshSummary() {
@@ -358,9 +358,9 @@
 					var lines = [
 						lang === "en" ? "Hello," : "Hola,",
 						"",
-						lang === "en" ? "I would like to ask about this work:" : "Quiero consultar por esta obra:",
+						lang === "en" ? "I would like to buy this work:" : "Quiero comprar esta obra:",
 						"",
-						lang === "en" ? "Inquiry details:" : "Datos de la consulta:",
+						lang === "en" ? "Purchase details:" : "Datos de la compra:",
 						"· " + text("acquisition_work_label", lang === "en" ? "Work" : "Obra") + ": " + workValue,
 						"· " + text("acquisition_price_label", lang === "en" ? "Price" : "Precio") + ": " + workPrice
 					];
@@ -393,11 +393,11 @@
 					var messageValue = message ? clean(message.value, 1500, true) : "";
 					if (message) message.value = messageValue;
 					if (messageValue) {
-						lines.push("· " + text("acquisition_message", lang === "en" ? "Inquiry or shipping instructions" : "Consulta o instrucciones de envío") + ": " + messageValue);
+						lines.push("· " + text("acquisition_message", lang === "en" ? "Purchase or delivery instructions" : "Compra o instrucciones de entrega") + ": " + messageValue);
 					}
 					lines.push("", lang === "en" ? "Thank you." : "Gracias.");
 
-					var subject = (lang === "en" ? "Inquiry" : "Consulta") + " — " + workTitle + " — The Ink Engine";
+					var subject = (lang === "en" ? "Purchase" : "Compra") + " — " + workTitle + " — The Ink Engine";
 					var submitBtn = form.querySelector('button[type="submit"]');
 					var originalLabel = submitBtn ? submitBtn.textContent : "";
 					var accessKey = (window.INK_CONFIG || {}).web3formsKey;
@@ -449,7 +449,7 @@
 						}
 						form.reset();
 						if (statusEl) {
-							statusEl.textContent = text("book_success", lang === "en" ? "Done. Your message arrived; I'll reply to your email." : "Listo. Tu mensaje llegó; te respondo a tu correo.");
+							statusEl.textContent = text("book_success", lang === "en" ? "Done. Your purchase request arrived; I'll reply to your email." : "Listo. Tu solicitud de compra llegó; te respondo a tu correo.");
 						}
 						if (window.INK_ANALYTICS) {
 							window.INK_ANALYTICS.formSuccess("gallery_inquiry", { work: workTitle, price: workPrice });

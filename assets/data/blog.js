@@ -1,5 +1,13 @@
 window.INK_BLOG = [
 	{
+		file: "2026-12-09-ocre-no-es-un-filtro.html",
+		date: "2026-12-09",
+		titleKey: "post_ocre_title",
+		ledeKey: "post_ocre_lede",
+		image: "../images/blog/ocre-no-es-un-filtro-card-960.jpg?v=20261209a",
+		imageAltKey: "post_ocre_alt1"
+	},
+	{
 		file: "2026-11-23-hierro-y-agua.html",
 		date: "2026-11-23",
 		titleKey: "post_hierro_title",
