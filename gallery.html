@@ -18,7 +18,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/site.css?v=b7105af6" />
-		<link rel="stylesheet" href="assets/css/gallery.css?v=82c46edd" />
+		<link rel="stylesheet" href="assets/css/gallery.css?v=a855fc73" />
 		<link rel="stylesheet" href="assets/css/lang.css?v=a5ab0f25" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV3L4K3BGD"></script>
@@ -134,6 +134,11 @@
 					<span data-i18n="acquisition_message">Compra o instrucciones de entrega</span>
 					<textarea name="message" rows="3" maxlength="1500"></textarea>
 				</label>
+				<label class="book-field book-field--full">
+					<span data-i18n="acquisition_code">Código de descuento (opcional)</span>
+					<input type="text" name="code" id="acquisition-code" maxlength="20" placeholder="INK-XXXXXXXXXX" autocomplete="off" spellcheck="false" />
+				</label>
+				<p class="book-form__status" id="acquisition-code-status" aria-live="polite"></p>
 				<div class="book-form__actions">
 					<button type="submit" class="button button--solid" id="acquisition-submit" data-i18n="acquisition_submit">Comprar</button>
 					<button type="button" class="button" id="acquisition-cancel" data-i18n="book_cancel">Cancelar</button>
@@ -170,11 +175,12 @@
 
 		<script src="assets/js/site-config.js?v=628c3d00"></script>
 		<script src="assets/js/form-utils.js?v=3a2b953a"></script>
-		<script src="assets/data/translations.js?v=5f2b5ffa"></script>
+		<script src="assets/data/translations.js?v=f77e0ec3"></script>
 		<script src="assets/js/lang.js?v=4a7c506e"></script>
 		<script src="assets/js/works-data.js?v=cd34abc5"></script>
 		<script src="assets/data/prices.js?v=f4efd880"></script>
-		<script src="assets/js/fx.js?v=207e0e01"></script>
+		<script src="assets/js/fx.js?v=d5861d90"></script>
+		<script src="assets/js/coupon.js?v=50f346e1"></script>
 		<script src="assets/js/works.js?v=438dc86d"></script>
 
 		<script type="module">
@@ -253,7 +259,12 @@
 
 				function priceLabel(work, lang) {
 					var price = work && pick(work.price, lang);
-					return price || text("acquisition_price_value", "—");
+					if (!price) return text("acquisition_price_value", "—");
+					if (window.INK_COUPON && window.INK_COUPON.pct() && work.priceValue) {
+						return price + " → " + window.INK_COUPON.formatUsd(work.priceValue) +
+							" (−" + window.INK_COUPON.pct() + "%)";
+					}
+					return price;
 				}
 
 				function refreshSummary() {
@@ -274,6 +285,14 @@
 					lastOpener = opener || null;
 					form.reset();
 					if (statusEl) statusEl.textContent = "";
+					if (codeInput) {
+						codeInput.value = window.INK_COUPON ? window.INK_COUPON.code() : "";
+					}
+					if (codeStatus) {
+						codeStatus.textContent = (window.INK_COUPON && window.INK_COUPON.pct())
+							? "−" + window.INK_COUPON.pct() + "%"
+							: "";
+					}
 					refreshSummary();
 					if (typeof dialog.showModal === "function") {
 						dialog.showModal();
@@ -297,6 +316,41 @@
 					var detail = event.detail || {};
 					openDialog(detail.index, detail.opener);
 				});
+				var codeInput = document.getElementById("acquisition-code");
+				var codeStatus = document.getElementById("acquisition-code-status");
+
+				function applyCode() {
+					if (!codeInput || !window.INK_COUPON) return;
+					var typed = codeInput.value.trim();
+					if (!typed) {
+						window.INK_COUPON.clear();
+						if (codeStatus) codeStatus.textContent = "";
+						refreshSummary();
+						return;
+					}
+					window.INK_COUPON.validate(typed).then(function (record) {
+						if (record) {
+							window.INK_COUPON.apply(record);
+							codeInput.value = record.code;
+							if (codeStatus) {
+								codeStatus.textContent = (currentLang() === "en" ? "Valid code: " : "Código válido: ") +
+									"−" + record.pct + "%" + (record.exp ? " · " + (currentLang() === "en" ? "until " : "hasta ") + record.exp : "");
+							}
+						} else {
+							window.INK_COUPON.clear();
+							if (codeStatus) {
+								codeStatus.textContent = currentLang() === "en" ? "Invalid or expired code." : "Código inválido o vencido.";
+							}
+						}
+						refreshSummary();
+					});
+				}
+
+				if (codeInput) {
+					codeInput.addEventListener("blur", applyCode);
+					codeInput.addEventListener("change", applyCode);
+				}
+				document.addEventListener("inkcoupon:change", refreshSummary);
 				if (closeBtn) closeBtn.addEventListener("click", closeDialog);
 				if (cancelBtn) cancelBtn.addEventListener("click", closeDialog);
 				dialog.addEventListener("click", function (event) {
@@ -391,6 +445,11 @@
 					if (deliveryValue) {
 						lines.push("· " + text("acquisition_delivery", lang === "en" ? "Delivery" : "Entrega") + ": " + deliveryValue);
 					}
+					var couponCode = window.INK_COUPON ? window.INK_COUPON.code() : "";
+					var couponPct = window.INK_COUPON ? window.INK_COUPON.pct() : 0;
+					if (couponCode && couponPct) {
+						lines.push("· " + (lang === "en" ? "Discount code" : "Código de descuento") + ": " + couponCode + " (−" + couponPct + "%)");
+					}
 					var message = form.elements["message"];
 					var messageValue = message ? clean(message.value, 1500, true) : "";
 					if (message) message.value = messageValue;
@@ -441,6 +500,8 @@
 							delivery: deliveryValue,
 							work: workValue,
 							price: workPrice,
+							discount_code: couponCode,
+							discount_pct: couponPct,
 							message: lines.join("\n")
 						})
 					}).then(function (response) {

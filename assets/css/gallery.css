@@ -296,6 +296,12 @@
 
 .works-fx-note[hidden] { display: none; }
 
+.works-coupon {
+	color: var(--ink);
+	font-weight: 400;
+	letter-spacing: 0.03em;
+}
+
 .fx-toggle { font-variant-numeric: tabular-nums; }
 
 .work-palette {
