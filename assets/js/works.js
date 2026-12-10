@@ -159,6 +159,12 @@
 		nowPrice.setAttribute("aria-label", dict("price_final", lang === "en" ? "Final price" : "Precio final") + ": " + pick(work.price, lang));
 		price.appendChild(oldPrice);
 		price.appendChild(nowPrice);
+		if (window.INK_FX && window.INK_FX.show() && work.priceValue) {
+			var ars = document.createElement("span");
+			ars.className = "work-price__ars";
+			ars.textContent = "\u2248 " + window.INK_FX.format(work.priceValue);
+			price.appendChild(ars);
+		}
 		wrap.appendChild(label);
 		wrap.appendChild(price);
 		return wrap;
@@ -368,6 +374,15 @@
 
 	dialog.addEventListener("close", function () {
 		if (trigger) { trigger.focus(); }
+	});
+
+	document.addEventListener("inkfx:change", function () {
+		buildGrid();
+		if (dialog.open) { render(current); }
+	});
+	document.addEventListener("inkfx:ready", function () {
+		buildGrid();
+		if (dialog.open) { render(current); }
 	});
 
 	var lastLang = currentLang();
