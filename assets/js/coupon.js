@@ -151,10 +151,6 @@
 	function mount() {
 		var bar = document.querySelector(".works-filters");
 		if (!bar) { return; }
-		banner = document.createElement("p");
-		banner.className = "works-fx-note works-coupon";
-		banner.hidden = true;
-		bar.parentNode.insertBefore(banner, bar.nextSibling);
 		paint();
 	}
 

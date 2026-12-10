@@ -105,8 +105,8 @@
 		}
 		if (note) {
 			note.textContent = isEs()
-				? "Pesos a valor MEP del día, solo como referencia. El cobro se realiza en USD."
-				: "Pesos at today's MEP rate, reference only. Payment is charged in USD.";
+				? "En Argentina los precios y el cobro son en Pesos Argentinos; resto del mundo en USD."
+				: "In Argentina, prices and payments are in Argentine Pesos; rest of the world in USD.";
 			note.hidden = !state.show;
 		}
 	}
@@ -130,9 +130,6 @@
 			emit("inkfx:change");
 		});
 		bar.appendChild(toggle);
-		note = document.createElement("p");
-		note.className = "works-fx-note";
-		bar.parentNode.insertBefore(note, bar.nextSibling);
 		paint();
 	}
 

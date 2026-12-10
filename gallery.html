@@ -18,7 +18,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/site.css?v=b7105af6" />
-		<link rel="stylesheet" href="assets/css/gallery.css?v=9242bf9c" />
+		<link rel="stylesheet" href="assets/css/gallery.css?v=3b0abbde" />
 		<link rel="stylesheet" href="assets/css/lang.css?v=a5ab0f25" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV3L4K3BGD"></script>
@@ -105,6 +105,7 @@
 					<p class="book-form__option"><span data-i18n="acquisition_work_label">Obra</span>: <strong id="acquisition-work-label"></strong></p>
 					<p class="book-form__option"><span data-i18n="acquisition_price_label">Precio</span>: <strong id="acquisition-price-value">—</strong></p>
 					<p class="book-form__option" data-i18n="acquisition_price_note">El envío y las formas de pago se coordinan por correo.</p>
+					<p class="book-form__option" data-i18n="acquisition_fx_note">En Argentina los precios y el cobro son en Pesos Argentinos; resto del mundo en USD.</p>
 					<p class="book-form__option" data-i18n="acquisition_more_photos">Antes de decidir, puedo enviarte más fotos o una toma nueva de esta obra: detalles, el reverso, otra luz. Pedímelo en el mensaje y te lo mando.</p>
 				</div>
 				<input type="checkbox" name="botcheck" id="acquisition-botcheck" class="book-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -137,6 +138,7 @@
 				<label class="book-field book-field--full">
 					<span data-i18n="acquisition_code">Código de descuento (opcional)</span>
 					<input type="text" name="code" id="acquisition-code" maxlength="20" placeholder="INK-XXXXXXXXXX" autocomplete="off" spellcheck="false" />
+					<span class="book-field__hint" data-i18n="acquisition_code_help">Si tenés un código, ingresalo acá: se aplica al instante sobre el precio final.</span>
 				</label>
 				<p class="book-form__status" id="acquisition-code-status" aria-live="polite"></p>
 				<div class="book-form__actions">
@@ -175,13 +177,13 @@
 
 		<script src="assets/js/site-config.js?v=628c3d00"></script>
 		<script src="assets/js/form-utils.js?v=3a2b953a"></script>
-		<script src="assets/data/translations.js?v=f77e0ec3"></script>
+		<script src="assets/data/translations.js?v=c432106d"></script>
 		<script src="assets/js/lang.js?v=4a7c506e"></script>
 		<script src="assets/js/works-data.js?v=cd34abc5"></script>
 		<script src="assets/data/prices.js?v=f4efd880"></script>
-		<script src="assets/js/fx.js?v=d5861d90"></script>
-		<script src="assets/js/coupon.js?v=dcec984f"></script>
-		<script src="assets/js/works.js?v=04e960a4"></script>
+		<script src="assets/js/fx.js?v=461726e3"></script>
+		<script src="assets/js/coupon.js?v=1001f698"></script>
+		<script src="assets/js/works.js?v=438dc86d"></script>
 
 		<script type="module">
 			const head = document.querySelector(".site-head");
