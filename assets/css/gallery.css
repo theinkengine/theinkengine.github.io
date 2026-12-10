@@ -314,19 +314,6 @@
 	cursor: pointer;
 }
 
-.work-price__code {
-	display: inline-block;
-	margin-left: 0.4em;
-	padding: 0.05em 0.35em;
-	font-size: 0.72rem;
-	font-weight: 500;
-	letter-spacing: 0.04em;
-	color: var(--ink);
-	border: 1px solid currentColor;
-	border-radius: 2px;
-	vertical-align: 0.12em;
-}
-
 .fx-toggle { font-variant-numeric: tabular-nums; }
 
 .work-palette {

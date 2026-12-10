@@ -1,7 +1,6 @@
 (function () {
 	"use strict";
 
-	var KEY = "ink_coupon_v1";
 	var FILE = "assets/data/coupons.json";
 	var state = { code: "", pct: 0, exp: "" };
 	var dataPromise = null;
@@ -122,17 +121,6 @@
 		}).catch(function () { return null; });
 	}
 
-	function store() {
-		try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-	}
-
-	function restore() {
-		try {
-			var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-			if (saved && saved.code) { state = saved; }
-		} catch (e) {}
-	}
-
 	function paint() {
 		if (!banner) { return; }
 		var es = (document.documentElement.lang || "es").slice(0, 2) === "es";
@@ -172,7 +160,6 @@
 
 	function apply(record) {
 		state = record ? { code: record.code, pct: record.pct, exp: record.exp } : { code: "", pct: 0, exp: "" };
-		store();
 		paint();
 		document.dispatchEvent(new CustomEvent("inkcoupon:change"));
 		return state;
@@ -198,7 +185,6 @@
 		}
 	};
 
-	restore();
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", mount);
 	} else {

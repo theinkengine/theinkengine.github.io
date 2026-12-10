@@ -18,7 +18,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/site.css?v=b7105af6" />
-		<link rel="stylesheet" href="assets/css/gallery.css?v=b4b38b1d" />
+		<link rel="stylesheet" href="assets/css/gallery.css?v=9242bf9c" />
 		<link rel="stylesheet" href="assets/css/lang.css?v=a5ab0f25" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV3L4K3BGD"></script>
@@ -180,8 +180,8 @@
 		<script src="assets/js/works-data.js?v=cd34abc5"></script>
 		<script src="assets/data/prices.js?v=f4efd880"></script>
 		<script src="assets/js/fx.js?v=d5861d90"></script>
-		<script src="assets/js/coupon.js?v=7bcedd20"></script>
-		<script src="assets/js/works.js?v=c9cd6995"></script>
+		<script src="assets/js/coupon.js?v=dcec984f"></script>
+		<script src="assets/js/works.js?v=04e960a4"></script>
 
 		<script type="module">
 			const head = document.querySelector(".site-head");
@@ -370,7 +370,12 @@
 				dialog.addEventListener("click", function (event) {
 					if (event.target === dialog) closeDialog();
 				});
-				dialog.addEventListener("close", focusOpener);
+				dialog.addEventListener("close", function () {
+					if (window.INK_COUPON) window.INK_COUPON.clear();
+					if (codeInput) codeInput.value = "";
+					if (codeStatus) codeStatus.textContent = "";
+					focusOpener();
+				});
 				new MutationObserver(refreshSummary).observe(document.documentElement, {
 					attributes: true,
 					attributeFilter: ["lang"]
@@ -525,6 +530,8 @@
 							throw new Error((data && data.message) || "send failed");
 						}
 						form.reset();
+						if (window.INK_COUPON) window.INK_COUPON.clear();
+						if (codeStatus) codeStatus.textContent = "";
 						if (statusEl) {
 							statusEl.textContent = text("book_success", lang === "en" ? "Done. Your purchase request arrived; I'll reply to your email." : "Listo. Tu solicitud de compra llegó; te respondo a tu correo.");
 						}
