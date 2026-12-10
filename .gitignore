@@ -66,5 +66,9 @@ obj/
 *.psd
 
 # --- DATOS PRIVADOS (NO PUBLICAR PRECIOS) ---
+assets/data/*.csv
 assets/data/works.csv
 assets/data/works-*.csv
+
+# ---Privado
+AGENTS.md
