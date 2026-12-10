@@ -45,6 +45,14 @@ id_ed25519*
 .aws/
 .secrets
 secrets/
+.netrc
+.npmrc
+.pypirc
+.git-credentials
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
 
 
 # --- DEPENDENCIAS ---
@@ -72,3 +80,6 @@ assets/data/works-*.csv
 
 # ---Privado
 AGENTS.md
+INDICE-SITIO.md
+_cdp.mjs
+scripts/purge-cloudflare.ps1

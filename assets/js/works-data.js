@@ -24,18 +24,6 @@ window.WORKS = [
       "es": "35 × 50 cm (13,8 × 19,7 in)",
       "en": "35 × 50 cm (13.8 × 19.7 in)"
     },
-    "price": {
-      "es": "USD 371",
-      "en": "USD 371"
-    },
-    "listPrice": {
-      "es": "USD 530",
-      "en": "USD 530"
-    },
-    "priceValue": 371.0,
-    "listPriceValue": 530.0,
-    "discountRate": 30,
-    "onSale": true,
     "palette": [
       "#828487",
       "#717274",
@@ -69,18 +57,6 @@ window.WORKS = [
       "es": "37,2 × 17,5 cm (14,6 × 6,9 in)",
       "en": "37.2 × 17.5 cm (14.6 × 6.9 in)"
     },
-    "price": {
-      "es": "USD 195.5",
-      "en": "USD 195.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 195.5,
-    "listPriceValue": 230.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#888883",
       "#7a7771",
@@ -114,18 +90,6 @@ window.WORKS = [
       "es": "37,2 × 18 cm (14,6 × 7,1 in)",
       "en": "37.2 × 18 cm (14.6 × 7.1 in)"
     },
-    "price": {
-      "es": "USD 204",
-      "en": "USD 204"
-    },
-    "listPrice": {
-      "es": "USD 240",
-      "en": "USD 240"
-    },
-    "priceValue": 204.0,
-    "listPriceValue": 240.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#a0a4af",
       "#969aa6",
@@ -159,18 +123,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 357",
-      "en": "USD 357"
-    },
-    "listPrice": {
-      "es": "USD 420",
-      "en": "USD 420"
-    },
-    "priceValue": 357.0,
-    "listPriceValue": 420.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#857f73",
       "#625a4e",
@@ -204,18 +156,6 @@ window.WORKS = [
       "es": "55 × 11,5 cm (21,7 × 4,5 in)",
       "en": "55 × 11.5 cm (21.7 × 4.5 in)"
     },
-    "price": {
-      "es": "USD 195.5",
-      "en": "USD 195.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 195.5,
-    "listPriceValue": 230.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#8b8681",
       "#776e65",
@@ -249,18 +189,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 172.5",
-      "en": "USD 172.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 172.5,
-    "listPriceValue": 230.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#bcb7aa",
       "#564029",
@@ -294,18 +222,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 263.5",
-      "en": "USD 263.5"
-    },
-    "listPrice": {
-      "es": "USD 310",
-      "en": "USD 310"
-    },
-    "priceValue": 263.5,
-    "listPriceValue": 310.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#5a5044",
       "#75654d",
@@ -339,18 +255,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 263.5",
-      "en": "USD 263.5"
-    },
-    "listPrice": {
-      "es": "USD 310",
-      "en": "USD 310"
-    },
-    "priceValue": 263.5,
-    "listPriceValue": 310.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#8d4527",
       "#b3925a",
@@ -384,18 +288,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 112.5",
-      "en": "USD 112.5"
-    },
-    "listPrice": {
-      "es": "USD 150",
-      "en": "USD 150"
-    },
-    "priceValue": 112.5,
-    "listPriceValue": 150.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#352d27",
       "#61564c",
@@ -429,18 +321,6 @@ window.WORKS = [
       "es": "19 × 27,5 cm (7,5 × 10,8 in)",
       "en": "19 × 27.5 cm (7.5 × 10.8 in)"
     },
-    "price": {
-      "es": "USD 105",
-      "en": "USD 105"
-    },
-    "listPrice": {
-      "es": "USD 140",
-      "en": "USD 140"
-    },
-    "priceValue": 105.0,
-    "listPriceValue": 140.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#998d83",
       "#887a6f",
@@ -474,18 +354,6 @@ window.WORKS = [
       "es": "37,5 × 54,5 cm (14,8 × 21,5 in)",
       "en": "37.5 × 54.5 cm (14.8 × 21.5 in)"
     },
-    "price": {
-      "es": "USD 255",
-      "en": "USD 255"
-    },
-    "listPrice": {
-      "es": "USD 340",
-      "en": "USD 340"
-    },
-    "priceValue": 255.0,
-    "listPriceValue": 340.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#bab29b",
       "#a1a9b4",
@@ -519,18 +387,6 @@ window.WORKS = [
       "es": "35 × 50 cm (13,8 × 19,7 in)",
       "en": "35 × 50 cm (13.8 × 19.7 in)"
     },
-    "price": {
-      "es": "USD 212.5",
-      "en": "USD 212.5"
-    },
-    "listPrice": {
-      "es": "USD 250",
-      "en": "USD 250"
-    },
-    "priceValue": 212.5,
-    "listPriceValue": 250.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#a69475",
       "#261b16",
@@ -564,18 +420,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 172.5",
-      "en": "USD 172.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 172.5,
-    "listPriceValue": 230.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#4c3a2e",
       "#5f4c3c",
@@ -609,18 +453,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 172.5",
-      "en": "USD 172.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 172.5,
-    "listPriceValue": 230.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#b9b09d",
       "#b0a48f",
@@ -654,18 +486,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 172.5",
-      "en": "USD 172.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 172.5,
-    "listPriceValue": 230.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#251d18",
       "#90897d",
@@ -699,18 +519,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 172.5",
-      "en": "USD 172.5"
-    },
-    "listPrice": {
-      "es": "USD 230",
-      "en": "USD 230"
-    },
-    "priceValue": 172.5,
-    "listPriceValue": 230.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#b09576",
       "#271a13",
@@ -744,18 +552,6 @@ window.WORKS = [
       "es": "25 × 35 cm (9,8 × 13,8 in)",
       "en": "25 × 35 cm (9.8 × 13.8 in)"
     },
-    "price": {
-      "es": "USD 104",
-      "en": "USD 104"
-    },
-    "listPrice": {
-      "es": "USD 160",
-      "en": "USD 160"
-    },
-    "priceValue": 104.0,
-    "listPriceValue": 160.0,
-    "discountRate": 35,
-    "onSale": true,
     "palette": [
       "#aba497",
       "#8a8478",
@@ -789,18 +585,6 @@ window.WORKS = [
       "es": "36,5 × 55 cm (14,4 × 21,7 in)",
       "en": "36.5 × 55 cm (14.4 × 21.7 in)"
     },
-    "price": {
-      "es": "USD 187.5",
-      "en": "USD 187.5"
-    },
-    "listPrice": {
-      "es": "USD 250",
-      "en": "USD 250"
-    },
-    "priceValue": 187.5,
-    "listPriceValue": 250.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#af9b88",
       "#83776c",
@@ -834,18 +618,6 @@ window.WORKS = [
       "es": "35 × 50 cm (13,8 × 19,7 in)",
       "en": "35 × 50 cm (13.8 × 19.7 in)"
     },
-    "price": {
-      "es": "USD 229.5",
-      "en": "USD 229.5"
-    },
-    "listPrice": {
-      "es": "USD 270",
-      "en": "USD 270"
-    },
-    "priceValue": 229.5,
-    "listPriceValue": 270.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#b4afa1",
       "#696257",
@@ -879,18 +651,6 @@ window.WORKS = [
       "es": "35 × 50 cm (13,8 × 19,7 in)",
       "en": "35 × 50 cm (13.8 × 19.7 in)"
     },
-    "price": {
-      "es": "USD 217.5",
-      "en": "USD 217.5"
-    },
-    "listPrice": {
-      "es": "USD 290",
-      "en": "USD 290"
-    },
-    "priceValue": 217.5,
-    "listPriceValue": 290.0,
-    "discountRate": 25,
-    "onSale": true,
     "palette": [
       "#46392c",
       "#7c6c4e",
@@ -929,18 +689,6 @@ window.WORKS = [
       "en": "Paper with borders: 54.9 × 25.9 cm · 21.6 × 10.2 in"
     },
     "source": "1794356898645.jpg",
-    "price": {
-      "es": "USD 391",
-      "en": "USD 391"
-    },
-    "listPrice": {
-      "es": "USD 460",
-      "en": "USD 460"
-    },
-    "priceValue": 391.0,
-    "listPriceValue": 460.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#70767b",
       "#848788",
@@ -978,18 +726,6 @@ window.WORKS = [
       "en": "Paper with borders: 54.9 × 37.3 cm · 21.6 × 14.7 in"
     },
     "source": "1794368690652.jpg",
-    "price": {
-      "es": "USD 297.5",
-      "en": "USD 297.5"
-    },
-    "listPrice": {
-      "es": "USD 350",
-      "en": "USD 350"
-    },
-    "priceValue": 297.5,
-    "listPriceValue": 350.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#768a84",
       "#627973",
@@ -1032,18 +768,6 @@ window.WORKS = [
       "es": "Papel con bordes: 55 × 24,18 cm · 21,7 × 9,5 in",
       "en": "Paper with borders: 55 × 24.18 cm · 21.7 × 9.5 in"
     },
-    "price": {
-      "es": "USD 306",
-      "en": "USD 306"
-    },
-    "listPrice": {
-      "es": "USD 360",
-      "en": "USD 360"
-    },
-    "priceValue": 306.0,
-    "listPriceValue": 360.0,
-    "discountRate": 15,
-    "onSale": true,
     "palette": [
       "#9ca7af",
       "#aab3bb",
@@ -1078,18 +802,6 @@ window.WORKS = [
       "es": "18 × 13,5 cm (7,1 × 5,3 in)",
       "en": "18 × 13.5 cm (7.1 × 5.3 in)"
     },
-    "price": {
-      "es": "USD 45",
-      "en": "USD 45"
-    },
-    "listPrice": {
-      "es": "USD 64.29",
-      "en": "USD 64.29"
-    },
-    "priceValue": 45.0,
-    "listPriceValue": 64.29,
-    "discountRate": 30,
-    "onSale": true,
     "palette": [
       "#7c766c",
       "#8e897e",
@@ -1124,18 +836,6 @@ window.WORKS = [
       "es": "18 × 13,5 cm (7,1 × 5,3 in)",
       "en": "18 × 13.5 cm (7.1 × 5.3 in)"
     },
-    "price": {
-      "es": "USD 45",
-      "en": "USD 45"
-    },
-    "listPrice": {
-      "es": "USD 64.29",
-      "en": "USD 64.29"
-    },
-    "priceValue": 45.0,
-    "listPriceValue": 64.29,
-    "discountRate": 30,
-    "onSale": true,
     "palette": [
       "#1b1b1f",
       "#2b2c2e",

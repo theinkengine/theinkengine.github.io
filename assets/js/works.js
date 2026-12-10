@@ -1,6 +1,35 @@
 (function () {
 	"use strict";
 
+	function formatUsd(value) {
+		if (typeof value !== "number" || !isFinite(value)) { return ""; }
+		var text = Math.round(value * 100) / 100 === Math.round(value) ? String(Math.round(value)) : String(Math.round(value * 100) / 100);
+		return currencyPrefix() + text;
+	}
+
+	function currencyPrefix() {
+		var table = window.INK_PRICES || {};
+		return (table.currency || "USD") + " ";
+	}
+
+	function applyPriceTable() {
+		var table = window.INK_PRICES;
+		if (!table || !table.works || !window.WORKS) { return; }
+		window.WORKS.forEach(function (work) {
+			var entry = table.works[String(work.id)];
+			if (!entry || typeof entry.list !== "number" || typeof entry.final !== "number") { return; }
+			var listText = formatUsd(entry.list);
+			var finalText = formatUsd(entry.final);
+			work.listPrice = { es: listText, en: listText };
+			work.price = { es: finalText, en: finalText };
+			work.listPriceValue = entry.list;
+			work.priceValue = entry.final;
+			work.onSale = entry.final < entry.list;
+		});
+	}
+
+	applyPriceTable();
+
 	var works = window.WORKS || [];
 	var ASSET_V = "20261209a";
 	var grid = document.getElementById("works-grid");
