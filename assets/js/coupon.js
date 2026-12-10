@@ -68,12 +68,28 @@
 
 	function paint() {
 		if (!banner) { return; }
-		banner.hidden = !state.pct;
+		var es = (document.documentElement.lang || "es").slice(0, 2) === "es";
+		banner.hidden = false;
+		banner.textContent = "";
 		if (state.pct) {
-			var es = (document.documentElement.lang || "es").slice(0, 2) === "es";
+			banner.appendChild(document.createTextNode(
+				(es ? "Código " + state.code + " aplicado: " + state.pct + "% de descuento"
+				    : "Code " + state.code + " applied: " + state.pct + "% off") +
+				(state.exp ? (es ? " · hasta " : " · until ") + state.exp : "") + " "
+			));
+			var clear = document.createElement("button");
+			clear.type = "button";
+			clear.className = "works-coupon__clear";
+			clear.textContent = es ? "Quitar" : "Remove";
+			clear.addEventListener("click", function (event) {
+				event.stopPropagation();
+				apply(null);
+			});
+			banner.appendChild(clear);
+		} else {
 			banner.textContent = es
-				? "Código " + state.code + " aplicado: " + state.pct + "% de descuento" + (state.exp ? " (hasta " + state.exp + ")" : "")
-				: "Code " + state.code + " applied: " + state.pct + "% off" + (state.exp ? " (until " + state.exp + ")" : "");
+				? "¿Tenés un código de descuento? Se ingresa al confirmar la compra."
+				: "Have a discount code? Enter it when you check out.";
 		}
 	}
 

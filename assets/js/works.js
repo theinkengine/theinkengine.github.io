@@ -155,14 +155,21 @@
 		oldPrice.setAttribute("aria-label", dict("price_original", lang === "en" ? "Original price" : "Precio original") + ": " + pick(work.listPrice, lang));
 		var nowPrice = document.createElement("span");
 		nowPrice.className = "work-price__now";
-		nowPrice.textContent = pick(work.price, lang);
-		nowPrice.setAttribute("aria-label", dict("price_final", lang === "en" ? "Final price" : "Precio final") + ": " + pick(work.price, lang));
+		var couponPct = window.INK_COUPON ? window.INK_COUPON.pct() : 0;
+		nowPrice.textContent = couponPct && work.priceValue ? window.INK_COUPON.formatUsd(work.priceValue) : pick(work.price, lang);
+		nowPrice.setAttribute("aria-label", dict("price_final", lang === "en" ? "Final price" : "Precio final") + ": " + nowPrice.textContent);
 		price.appendChild(oldPrice);
 		price.appendChild(nowPrice);
+		if (couponPct) {
+			var codeBadge = document.createElement("span");
+			codeBadge.className = "work-price__code";
+			codeBadge.textContent = "\u2212" + couponPct + "%";
+			price.appendChild(codeBadge);
+		}
 		if (window.INK_FX && window.INK_FX.show() && work.priceValue) {
 			var ars = document.createElement("span");
 			ars.className = "work-price__ars";
-			ars.textContent = "\u2248 " + window.INK_FX.format(work.priceValue);
+			ars.textContent = "\u2248 " + window.INK_FX.format(work.priceValue * (1 - couponPct / 100));
 			price.appendChild(ars);
 		}
 		wrap.appendChild(label);
@@ -376,6 +383,10 @@
 		if (trigger) { trigger.focus(); }
 	});
 
+	document.addEventListener("inkcoupon:change", function () {
+		buildGrid();
+		if (dialog.open) { render(current); }
+	});
 	document.addEventListener("inkfx:change", function () {
 		buildGrid();
 		if (dialog.open) { render(current); }

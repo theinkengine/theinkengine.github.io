@@ -18,7 +18,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" />
 		<link rel="stylesheet" href="assets/css/site.css?v=b7105af6" />
-		<link rel="stylesheet" href="assets/css/gallery.css?v=a855fc73" />
+		<link rel="stylesheet" href="assets/css/gallery.css?v=b4b38b1d" />
 		<link rel="stylesheet" href="assets/css/lang.css?v=a5ab0f25" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV3L4K3BGD"></script>
@@ -180,8 +180,8 @@
 		<script src="assets/js/works-data.js?v=cd34abc5"></script>
 		<script src="assets/data/prices.js?v=f4efd880"></script>
 		<script src="assets/js/fx.js?v=d5861d90"></script>
-		<script src="assets/js/coupon.js?v=f600135b"></script>
-		<script src="assets/js/works.js?v=438dc86d"></script>
+		<script src="assets/js/coupon.js?v=0e694f41"></script>
+		<script src="assets/js/works.js?v=c9cd6995"></script>
 
 		<script type="module">
 			const head = document.querySelector(".site-head");
@@ -319,6 +319,16 @@
 				var codeInput = document.getElementById("acquisition-code");
 				var codeStatus = document.getElementById("acquisition-code-status");
 
+				function codePreview(record) {
+					if (!codeStatus) return;
+					if (record && selectedWork && selectedWork.priceValue && window.INK_COUPON) {
+						codeStatus.textContent = (currentLang() === "en" ? "Price with code: " : "Precio con código: ") +
+							window.INK_COUPON.formatUsd(selectedWork.priceValue) + " (−" + record.pct + "%)";
+					} else {
+						codeStatus.textContent = currentLang() === "en" ? "Invalid or expired code." : "Código inválido o vencido.";
+					}
+				}
+
 				function applyCode() {
 					if (!codeInput || !window.INK_COUPON) return;
 					var typed = codeInput.value.trim();
@@ -332,23 +342,27 @@
 						if (record) {
 							window.INK_COUPON.apply(record);
 							codeInput.value = record.code;
-							if (codeStatus) {
-								codeStatus.textContent = (currentLang() === "en" ? "Valid code: " : "Código válido: ") +
-									"−" + record.pct + "%" + (record.exp ? " · " + (currentLang() === "en" ? "until " : "hasta ") + record.exp : "");
-							}
+							codePreview(record);
 						} else {
 							window.INK_COUPON.clear();
-							if (codeStatus) {
-								codeStatus.textContent = currentLang() === "en" ? "Invalid or expired code." : "Código inválido o vencido.";
-							}
+							codePreview(null);
 						}
 						refreshSummary();
 					});
 				}
 
+				var codeTimer = null;
+				function applyCodeSoon() {
+					if (!codeInput) return;
+					var canonical = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+					clearTimeout(codeTimer);
+					if (canonical.length < 13) return;
+					codeTimer = setTimeout(applyCode, 400);
+				}
+
 				if (codeInput) {
 					codeInput.addEventListener("blur", applyCode);
-					codeInput.addEventListener("change", applyCode);
+					codeInput.addEventListener("input", applyCodeSoon);
 				}
 				document.addEventListener("inkcoupon:change", refreshSummary);
 				if (closeBtn) closeBtn.addEventListener("click", closeDialog);
