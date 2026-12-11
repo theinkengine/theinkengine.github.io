@@ -335,6 +335,7 @@
 	function openAcquisition(index, opener) {
 		var work = works[index];
 		if (!work) { return; }
+		if (CLOSED_STATUSES[work.status]) { return; }
 		if (window.INK_ANALYTICS) {
 			window.INK_ANALYTICS.track("gallery_inquire", {
 				work: pick(work.title, currentLang()),

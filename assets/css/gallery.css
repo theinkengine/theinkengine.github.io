@@ -146,6 +146,13 @@
 	color: var(--gold-text);
 }
 
+.work-tags .work-tag--vendido {
+	border-color: #7a1f2b;
+	background: rgba(122, 31, 43, 0.08);
+	color: #7a1f2b;
+	font-weight: 700;
+}
+
 .works-lightbox .work-tags {
 	display: flex;
 	justify-content: center;
@@ -160,6 +167,13 @@
 .works-lightbox .work-tags .work-tag--disponible {
 	border-color: var(--gold);
 	color: var(--gold);
+}
+
+.works-lightbox .work-tags .work-tag--vendido {
+	border-color: #e0a3ab;
+	background: rgba(122, 31, 43, 0.35);
+	color: #f3c3c9;
+	font-weight: 700;
 }
 
 .works-lightbox figcaption .work-note {

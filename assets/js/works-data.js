@@ -812,7 +812,7 @@ window.WORKS = [
   },
   {
     "id": "flores-silvestres",
-    "status": "disponible",
+    "status": "vendido",
     "technique": "acuarela",
     "subject": "botanica",
     "src": "images/works/flores-silvestres",
