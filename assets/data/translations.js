@@ -29,6 +29,7 @@ window.INK_TRANSLATIONS = {
 		"gallery_subtitle": "Estudios sobre papel",
 		"gallery_caption": "Estudio y taller · Acuarela clásica",
 		"gallery_coming": "El archivo del taller es más grande que esta página: hay muchas obras disponibles que todavía no están en línea. Iré incorporando nuevas piezas con el tiempo. Mientras tanto, podés revisar mi Instagram anterior, <a href=\"https://www.instagram.com/leocalcagnoart/\" target=\"_blank\" rel=\"noopener\">@leocalcagnoart</a>, o <a href=\"https://www.instagram.com/theinkengine/\" target=\"_blank\" rel=\"noopener\">@theinkengine</a>: quizá encuentres ahí algo que todavía no subí al sitio. Si buscás una obra en particular para adquirir, escribime.",
+		"gallery_ticker": "El archivo del taller es más grande que esta página · Muchas obras disponibles todavía no están en línea · Iré incorporando piezas con el tiempo · Instagram @leocalcagnoart y @theinkengine · ¿Buscás una obra en particular? Escribime.",
 		"gallery_page_title": "Galería — Obra original en acuarela y tinta | The Ink Engine",
 		"gallery_page_description": "Obra original en acuarela y tinta sobre papel. Estudios de puerto, hierro y agua del taller The Ink Engine.",
 		"gallery_page_og_description": "Obra original en acuarela y tinta sobre papel. Estudios de puerto, hierro y agua.",
@@ -52,9 +53,6 @@ window.INK_TRANSLATIONS = {
 		"acquisition_delivery_2": "Retiro en el taller",
 		"acquisition_delivery_3": "A coordinar",
 		"acquisition_message": "Compra o instrucciones de entrega",
-		"acquisition_fx_note": "En Argentina los precios y el cobro son en Pesos Argentinos; resto del mundo en USD.",
-		"acquisition_code": "Código de descuento (opcional)",
-		"acquisition_code_help": "Si tenés un código, ingresalo acá: se aplica al instante sobre el precio final.",
 		"acquisition_submit": "Comprar",
 		"acquisition_invalid": "Revisá los campos obligatorios.",
 		"commission_eyebrow": "Encargo a medida",
@@ -675,6 +673,7 @@ window.INK_TRANSLATIONS = {
 		"gallery_subtitle": "Studies on paper",
 		"gallery_caption": "Studio & workshop · Classic watercolor",
 		"gallery_coming": "The studio archive is larger than this page: many works are available but not yet online. I will keep adding new pieces over time. In the meantime, you can look through my earlier Instagram, <a href=\"https://www.instagram.com/leocalcagnoart/\" target=\"_blank\" rel=\"noopener\">@leocalcagnoart</a>, or <a href=\"https://www.instagram.com/theinkengine/\" target=\"_blank\" rel=\"noopener\">@theinkengine</a>: you may find something there that has not made it to the site yet. If you are looking for a particular work to acquire, write to me.",
+		"gallery_ticker": "The studio archive is larger than this page · Many available works are not online yet · I will keep adding pieces over time · Instagram @leocalcagnoart and @theinkengine · Looking for a particular work? Write to me.",
 		"gallery_page_title": "Gallery — Original Watercolor & Ink | The Ink Engine",
 		"gallery_page_description": "Original watercolor and ink on paper. Harbour, iron and water studies from The Ink Engine studio.",
 		"gallery_page_og_description": "Original watercolor and ink on paper. Harbour, iron and water studies.",
@@ -698,9 +697,6 @@ window.INK_TRANSLATIONS = {
 		"acquisition_delivery_2": "Pick up at the studio",
 		"acquisition_delivery_3": "To be arranged",
 		"acquisition_message": "Purchase or delivery instructions",
-		"acquisition_fx_note": "In Argentina, prices and payments are in Argentine Pesos; rest of the world in USD.",
-		"acquisition_code": "Discount code (optional)",
-		"acquisition_code_help": "If you have a code, enter it here: it applies immediately to the final price.",
 		"acquisition_submit": "Buy",
 		"acquisition_invalid": "Please check the required fields.",
 		"commission_eyebrow": "Custom commission",
@@ -1291,4 +1287,4 @@ window.INK_TRANSLATIONS = {
 		"post_ocre_alt3": "Detail of \"Granja\": the low horizon dissolved in ochre and sienna on 140 lb paper.",
 		"post_ocre_caption3": "A horizon that barely wets and already withdraws."
 	}
-};
+};

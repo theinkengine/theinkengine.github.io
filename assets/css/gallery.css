@@ -52,6 +52,66 @@
 	color: rgba(255, 255, 255, 0.8);
 }
 
+.gallery-ticker {
+	position: relative;
+	overflow: hidden;
+	border-top: 1px solid var(--hair);
+	border-bottom: 1px solid var(--hair);
+	background: var(--paper-2);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	padding: 0.62rem 0;
+}
+
+.gallery-ticker__track {
+	display: flex;
+	width: max-content;
+	animation: gallery-ticker 68s linear infinite;
+}
+
+.gallery-ticker__item {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	padding-right: 1.6rem;
+}
+
+.gallery-ticker__item::after {
+	content: "\00b7";
+	margin-left: 1.6rem;
+	color: var(--gold-text);
+	font-weight: 700;
+}
+
+.gallery-ticker:hover .gallery-ticker__track,
+.gallery-ticker:focus-within .gallery-ticker__track {
+	animation-play-state: paused;
+}
+
+@keyframes gallery-ticker {
+	to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gallery-ticker__track {
+		width: auto;
+		animation: none;
+	}
+
+	.gallery-ticker__item {
+		white-space: normal;
+		padding: 0 var(--gutter);
+	}
+
+	.gallery-ticker__item[aria-hidden="true"] {
+		display: none;
+	}
+}
+
 .gallery-index .section-head {
 	margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }

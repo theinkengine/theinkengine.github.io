@@ -782,7 +782,7 @@ window.WORKS = [
     "technique": "acuarela",
     "subject": "botanica",
     "src": "images/works/granja",
-    "w": 1088,
+    "w": 1092,
     "h": 1440,
     "year": "2026",
     "title": {
@@ -816,7 +816,7 @@ window.WORKS = [
     "technique": "acuarela",
     "subject": "botanica",
     "src": "images/works/flores-silvestres",
-    "w": 1046,
+    "w": 1038,
     "h": 1440,
     "year": "2026",
     "title": {

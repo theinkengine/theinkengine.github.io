@@ -31,7 +31,7 @@
 	applyPriceTable();
 
 	var works = window.WORKS || [];
-	var ASSET_V = "6e6fe481";
+	var ASSET_V = "a9f3c72e";
 	var grid = document.getElementById("works-grid");
 	var dialog = document.getElementById("works-lightbox");
 	var yearEl = document.getElementById("year");
