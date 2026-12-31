@@ -1,0 +1,692 @@
+/* Colecciones — The Ink Engine
+   Hero del artista · firma del statement · banda del artista · mosaico de
+   colecciones · pestañas de colección · estado vacío de colección.
+
+   Se carga después de site.css (y de gallery.css en la galería).
+   Solo clases nuevas y selectores acotados: no redefine reglas globales.
+   Tono: papel, tinta y un solo acento oro; movimiento lento y contenido. */
+
+/* 1. Hero — "Obra original de" ------------------------------------------- */
+
+.hero__artist {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+	max-width: none;
+	margin: 0 auto 1.1rem;
+	text-align: center;
+	text-justify: none;
+	line-height: 1.2;
+}
+
+.hero__artist-label {
+	padding-left: 0.3em; /* compensa el tracking final: centrado óptico */
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	font-weight: 400;
+	line-height: 1.4;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: var(--gold);
+	text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hero__artist-name {
+	display: block;
+	max-width: 100%;
+	padding-left: 0.16em; /* compensa el tracking final: centrado óptico */
+	font-family: var(--font-display);
+	font-size: clamp(1.4rem, 1.02rem + 1.7vw, 2.3rem);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #fff;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 2. Statement — firma ---------------------------------------------------- */
+
+/* Más específico que ".statement p" (máx. 58ch, margen 1.5rem, tinta suave). */
+.statement .statement__by {
+	max-width: none;
+	margin: 1.8rem auto 0;
+	text-align: center;
+	text-justify: none;
+	font-family: var(--font-body);
+	font-size: 0.68rem;
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold-text);
+}
+
+/* 3. Banda del artista ---------------------------------------------------- */
+
+.artist-band {
+	background: var(--paper);
+	border-top: 1px solid var(--hair);
+	border-bottom: 1px solid var(--hair);
+}
+
+.artist-band__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
+	align-items: start;
+}
+
+.artist-band__name,
+.artist-band__copy {
+	min-width: 0;
+}
+
+.artist-band__name h2 {
+	max-width: 14ch;
+	margin: 0;
+	font-size: var(--step-3);
+}
+
+.artist-band__role {
+	max-width: none;
+	margin: 1rem 0 0;
+	text-align: left;
+	text-justify: none;
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+/* El párrafo global justifica y limita a 65ch: acá manda la lectura a la izquierda. */
+.artist-band__copy p,
+.artist-band__copy .lede {
+	max-width: 52ch;
+	text-align: left;
+	text-justify: none;
+}
+
+.artist-band__copy p {
+	color: var(--ink-soft);
+}
+
+.artist-band__copy .lede {
+	color: var(--ink);
+}
+
+.artist-band__copy .actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 2rem;
+	margin-top: 1.5rem;
+}
+
+/* 4. Grilla de colecciones ------------------------------------------------ */
+
+/* Mosaico de 12 columnas (escritorio), 2 columnas (tablet) y 1 (móvil).
+   La proporción de cada portada depende de su posición para que las tarjetas
+   de una misma fila compartan altura de imagen:
+     fila 1  ancho 7 y 5  ->  16/9  y  1.24
+     fila 2  ancho 5, 4 y 3 -> 1.225, 0.96 y 0.697
+   Con columnas de 1fr y separación g, una tarjeta de k columnas mide
+   k·t + (k−1)·g.  Para g ≈ 0.55·t:
+     (7+6g)/(5+4g) ≈ 1.43  ->  1.778/1.43 ≈ 1.24
+     (3+2g)/(5+4g) ≈ 0.57  ->  1.225·0.57 ≈ 0.697
+     (4+3g)/(5+4g) ≈ 0.785 ->  1.225·0.785 ≈ 0.96
+   Así las cinco portadas quedan a la misma altura por fila (±1 %) y sin
+   huecos en la retícula. */
+
+.collections-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: clamp(2.25rem, 4vw, 3.5rem) var(--grid-gap);
+}
+
+.collection-card {
+	display: flex;
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.collection-card__link {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	color: inherit;
+	text-decoration: none;
+}
+
+.collection-card__media {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	background: var(--paper-2);
+	aspect-ratio: 4 / 3;
+}
+
+.collection-card__media picture {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.collection-card__media img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.collection-card__link:hover .collection-card__media img,
+.collection-card__link:focus-visible .collection-card__media img {
+	transform: scale(1.04);
+}
+
+.collection-card__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.35rem;
+	padding-top: 1rem;
+}
+
+.collection-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	max-width: none;
+	margin: 0;
+	text-align: left;
+	font-size: 0.62rem;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+.collection-card__index {
+	color: var(--gold-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.collection-card__count {
+	font-variant-numeric: tabular-nums;
+}
+
+.collection-card__name {
+	max-width: none;
+	margin: 0;
+	font-size: clamp(1.35rem, 1.1rem + 0.9vw, 2rem);
+}
+
+.collection-card__desc {
+	max-width: 46ch;
+	margin: 0;
+	text-align: left;
+	text-justify: none;
+	font-size: 0.9rem;
+	line-height: 1.6;
+	color: var(--ink-soft);
+}
+
+.collection-card__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.55rem;
+	padding-bottom: 0.25rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+	font-size: 0.62rem;
+	font-weight: 400;
+	line-height: 1.4;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--gold-text);
+	transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.collection-card__arrow {
+	display: inline-block;
+	line-height: 1;
+	letter-spacing: 0;
+	transition: transform 0.3s ease;
+}
+
+.collection-card__link:hover .collection-card__cta,
+.collection-card__link:focus-visible .collection-card__cta {
+	border-bottom-color: var(--gold-text);
+}
+
+.collection-card__link:hover .collection-card__arrow,
+.collection-card__link:focus-visible .collection-card__arrow {
+	transform: translateX(3px);
+}
+
+/* Tarjeta activa (colección elegida en la galería). */
+.collection-card.is-active .collection-card__media {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
+}
+
+.collection-card.is-active .collection-card__cta {
+	color: var(--ink);
+	border-bottom-color: var(--gold-text);
+}
+
+/* Próximamente (HMS Beagle): verde inglés, sin imagen de acuarela. */
+.collection-card__placeholder {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.85rem;
+	padding: 1.25rem;
+	text-align: center;
+	background:
+		radial-gradient(120% 90% at 50% 26%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 62%),
+		linear-gradient(160deg, #17493a 0%, #103a2d 55%, #0b2a21 100%);
+}
+
+.collection-card__placeholder::before {
+	content: "";
+	display: block;
+	width: 42px;
+	height: 1px;
+	background: var(--gold);
+}
+
+.collection-card__placeholder-mark {
+	padding-left: 0.14em; /* compensa el tracking final: centrado óptico */
+	font-family: var(--font-display);
+	font-size: clamp(0.9rem, 0.75rem + 0.7vw, 1.3rem);
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #f4f2ee;
+	text-wrap: balance;
+}
+
+.collection-card__placeholder-label {
+	padding-left: 0.24em;
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	font-weight: 400;
+	line-height: 1.4;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: var(--gold);
+}
+
+/* Tablet: 2 columnas, portadas uniformes 4/3; la quinta ocupa toda la fila. */
+@media (min-width: 701px) {
+	.collection-card {
+		grid-column: span 6;
+	}
+
+	.collection-card:nth-child(5) {
+		grid-column: span 12;
+	}
+
+	.collection-card:nth-child(5) .collection-card__media {
+		aspect-ratio: 2 / 1;
+	}
+}
+
+/* Escritorio: mosaico 12 columnas, 7+5 arriba y 5+4+3 abajo. */
+@media (min-width: 1101px) {
+	.collection-card:nth-child(1) { grid-column: span 7; }
+	.collection-card:nth-child(2) { grid-column: span 5; }
+	.collection-card:nth-child(3) { grid-column: span 5; }
+	.collection-card:nth-child(4) { grid-column: span 4; }
+	.collection-card:nth-child(5) { grid-column: span 3; }
+
+	.collection-card:nth-child(1) .collection-card__media { aspect-ratio: 16 / 9; }
+	.collection-card:nth-child(2) .collection-card__media { aspect-ratio: 1.24; }
+	.collection-card:nth-child(3) .collection-card__media { aspect-ratio: 1.225; }
+	.collection-card:nth-child(4) .collection-card__media { aspect-ratio: 0.96; }
+	.collection-card:nth-child(5) .collection-card__media { aspect-ratio: 0.697; }
+}
+
+/* 5. Galería — pestañas de colección -------------------------------------- */
+
+.collection-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.75rem;
+	margin-bottom: 1.1rem;
+	border-bottom: 1px solid var(--hair);
+}
+
+.collection-tab {
+	position: relative;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	margin-bottom: -1px;
+	padding: 0.55rem 0 0.7rem;
+	border-bottom: 2px solid transparent;
+	font-family: var(--font-body);
+	font-size: 0.68rem;
+	font-weight: 400;
+	line-height: 1.9;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+	transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Área táctil cómoda (≥44 px de alto) sin cambiar la altura visible. */
+.collection-tab::after {
+	content: "";
+	position: absolute;
+	inset: -0.25rem 0;
+}
+
+.collection-tab:hover {
+	color: var(--ink);
+}
+
+.collection-tab:focus-visible {
+	color: var(--ink);
+	border-bottom-color: var(--gold-text);
+}
+
+.collection-tab.is-active {
+	color: var(--ink);
+	border-bottom-color: var(--gold);
+}
+
+.collection-tab__count {
+	font-size: 0.82em;
+	letter-spacing: 0.08em;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-soft);
+}
+
+/* 6. Galería — colección sin obras ---------------------------------------- */
+
+/* Se suma a ".works-empty" (gallery.css); el doble clase asegura el override. */
+.works-empty.works-empty--collection {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	grid-column: 1 / -1;
+	width: 100%;
+	max-width: 46rem;
+	margin-inline: auto;
+	padding: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+	border: 1px solid var(--hair);
+	background: var(--paper);
+	color: var(--ink-soft);
+	text-align: center;
+}
+
+.works-empty--collection .eyebrow {
+	margin: 0;
+}
+
+.works-empty--collection h3 {
+	margin: 0;
+	font-size: var(--step-2);
+	color: var(--ink);
+}
+
+.works-empty--collection p:not(.eyebrow) {
+	max-width: 48ch;
+	margin: 0;
+	text-align: center;
+	text-justify: none;
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: var(--ink-soft);
+}
+
+.works-empty__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem 1.25rem;
+	margin-top: 1.25rem;
+}
+
+/* 7. Anclas bajo el encabezado fijo --------------------------------------- */
+
+#obras,
+#colecciones,
+#home-collections,
+#collections-grid,
+#collection-tabs,
+[id^="coleccion-"] {
+	scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+/* 8. Responsive fino ------------------------------------------------------ */
+
+/* Tablet compacta y móvil: la banda del artista ya es una columna. */
+@media (max-width: 599px) {
+	.hero__artist-label {
+		font-size: 0.58rem;
+		letter-spacing: 0.26em;
+		padding-left: 0.26em;
+	}
+
+	/* "LEONARDO CALCAGNO" en una sola línea dentro de 320 px útiles. */
+	.hero__artist-name {
+		font-size: clamp(1.05rem, 5.5vw, 1.4rem);
+		letter-spacing: 0.12em;
+		padding-left: 0.12em;
+	}
+
+	.artist-band__name h2 {
+		max-width: 16ch;
+	}
+
+	.collection-tabs {
+		gap: 0.2rem 1.35rem;
+	}
+
+	.works-empty.works-empty--collection {
+		padding-inline: 1.25rem;
+	}
+}
+
+/* Tablet: la banda del artista pasa a 5fr / 7fr desde 800 px. */
+@media (min-width: 800px) {
+	.artist-band__inner {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+}
+
+/* 9. Subpáginas de colección ---------------------------------------------- */
+
+.gallery-cover--collection {
+	min-height: clamp(360px, 54svh, 580px);
+}
+
+.gallery-cover--collection .gallery-cover__media {
+	object-position: center 42%;
+}
+
+/* HMS Beagle (próximamente): portada en verde inglés, sin acuarela. */
+.gallery-cover--upcoming {
+	background:
+		radial-gradient(120% 90% at 50% 18%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 60%),
+		linear-gradient(160deg, #17493a 0%, #103a2d 55%, #0b2a21 100%);
+}
+
+.collection-crumb {
+	color: var(--gold);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+	transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.collection-crumb:hover,
+.collection-crumb:focus-visible {
+	color: #fff;
+	border-bottom-color: var(--gold);
+}
+
+.collection-hero__badge {
+	margin: 1.4rem 0 0;
+}
+
+.collection-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.44rem 1rem 0.38rem;
+	border: 1px solid var(--gold);
+	border-radius: 999px;
+	font-family: var(--font-body);
+	font-size: 0.62rem;
+	font-weight: 400;
+	line-height: 1.4;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: var(--gold);
+}
+
+.collection-intro {
+	max-width: 62ch;
+	margin-inline: auto;
+}
+
+.collection-intro .lede {
+	color: var(--ink);
+}
+
+.collection-intro__body p {
+	margin: 1.4rem 0 0;
+	text-align: left;
+	text-justify: none;
+	color: var(--ink-soft);
+}
+
+.collection-intro__body p:first-child {
+	margin-top: 0;
+}
+
+/* Micro formulario HMS Beagle (misma mecánica que el contacto del home, sobre papel). */
+.collection-form {
+	max-width: 40rem;
+	margin-top: clamp(2.5rem, 5vw, 3.5rem);
+	padding-top: clamp(2rem, 4vw, 2.5rem);
+	border-top: 1px solid var(--hair);
+}
+
+.collection-form__title {
+	max-width: 30ch;
+	margin: 0 auto 2rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+	font-weight: 400;
+	line-height: 1.45;
+	letter-spacing: 0.04em;
+	text-align: center;
+	color: var(--ink);
+}
+
+.collection-form .contact-field span {
+	color: var(--ink-soft);
+}
+
+.collection-form .contact-field input,
+.collection-form .contact-field textarea {
+	color: var(--ink);
+	border-bottom-color: var(--hair);
+}
+
+.collection-form .contact-field input:focus-visible,
+.collection-form .contact-field textarea:focus-visible {
+	border-color: var(--gold-text);
+}
+
+.collection-form button {
+	background: var(--ink);
+	color: var(--paper);
+	border-color: var(--ink);
+}
+
+.collection-form button:hover {
+	background: var(--gold-text);
+	color: #fff;
+	border-color: var(--gold-text);
+}
+
+.collection-form .form-status {
+	text-align: center;
+	color: var(--gold-text);
+}
+
+.collection-form .contact-form__alt {
+	margin: 1.4rem auto 0;
+	max-width: none;
+	font-size: 0.78rem;
+	letter-spacing: 0.02em;
+	color: var(--ink-soft);
+	text-align: center;
+}
+
+.collection-form .contact-form__alt a {
+	color: var(--ink);
+	border-bottom: 1px solid var(--hair);
+	transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.collection-form .contact-form__alt a:hover,
+.collection-form .contact-form__alt a:focus-visible {
+	color: var(--gold-text);
+	border-color: var(--gold-text);
+}
+
+.collection-intro__body .actions {
+	margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.collection-foot {
+	margin-bottom: clamp(3rem, 6vw, 5rem);
+	padding-top: clamp(2rem, 4vw, 3rem);
+	border-top: 1px solid var(--hair);
+}
+
+.collection-foot .actions {
+	justify-content: center;
+}
+
+/* 10. Movimiento reducido ------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.collection-card__media img,
+	.collection-card__cta,
+	.collection-card__arrow,
+	.collection-tab,
+	.collection-crumb {
+		transition: none;
+	}
+
+	.collection-card__link:hover .collection-card__media img,
+	.collection-card__link:focus-visible .collection-card__media img,
+	.collection-card__link:hover .collection-card__arrow,
+	.collection-card__link:focus-visible .collection-card__arrow {
+		transform: none;
+	}
+}

@@ -1,3 +1,101 @@
+/*
+ * Obra y colecciones — The Ink Engine
+ * Mantenimiento:
+ *  - Cada obra de window.WORKS lleva "collection" con un id de window.COLLECTIONS
+ *    (marinas, botanico, maquinas, flores, beagle).
+ *  - Cada coleccion tiene su subpagina en galeria/<id>.html; gallery.html es el indice.
+ *  - Para sumar una coleccion: agregar un objeto a window.COLLECTIONS (id, name, description;
+ *    cover, coverAlt, coverW, coverH si tiene portada; opcional status: "upcoming" y limit).
+ *    Las tarjetas y los contadores se generan solos en gallery.html, galeria/*.html e index.html.
+ */
+window.COLLECTIONS = [
+  {
+    "id": "marinas",
+    "name": {
+      "es": "Marinas",
+      "en": "Seascapes"
+    },
+    "description": {
+      "es": "Puertos, veleros y niebla: el agua como medida de todo lo demás.",
+      "en": "Harbours, sailboats and fog: water as the measure of everything else."
+    },
+    "cover": "images/works/veleros-en-la-niebla",
+    "coverAlt": {
+      "es": "Cuatro veleros en la niebla sobre agua oscura, acuarela de Leonardo Calcagno.",
+      "en": "Four sailboats in the fog over dark water, watercolor by Leonardo Calcagno."
+    },
+    "coverW": 1440,
+    "coverH": 606
+  },
+  {
+    "id": "botanico",
+    "name": {
+      "es": "Botánico",
+      "en": "Botanical"
+    },
+    "description": {
+      "es": "Pastizales, espigas y lo que crece despacio sobre el papel.",
+      "en": "Grasses, wheat spikes and what grows slowly on paper."
+    },
+    "cover": "images/works/granja",
+    "coverAlt": {
+      "es": "Pastizales secos y espigas en ocres y sombras tostadas, acuarela de Leonardo Calcagno.",
+      "en": "Dry grasses and wheat spikes in ochre and burnt umber, watercolor by Leonardo Calcagno."
+    },
+    "coverW": 1092,
+    "coverH": 1440
+  },
+  {
+    "id": "maquinas",
+    "name": {
+      "es": "Máquinas",
+      "en": "Machines"
+    },
+    "description": {
+      "es": "Grúas, calderas y estructuras que recuerdan para qué fueron hechas.",
+      "en": "Cranes, boilers and structures that remember what they were built for."
+    },
+    "cover": "images/works/15",
+    "coverAlt": {
+      "es": "Gran máquina vertical con ruedas y pasarelas sobre papel, acuarela de Leonardo Calcagno.",
+      "en": "Large vertical machine with wheels and walkways on paper, watercolor by Leonardo Calcagno."
+    },
+    "coverW": 1021,
+    "coverH": 1440
+  },
+  {
+    "id": "flores",
+    "name": {
+      "es": "Flores",
+      "en": "Flowers"
+    },
+    "description": {
+      "es": "Margaritas silvestres y pétalos que se resisten al viento.",
+      "en": "Wild daisies and petals that hold their ground against the wind."
+    },
+    "cover": "images/works/flores-silvestres",
+    "coverAlt": {
+      "es": "Margaritas silvestres de pétalos blancos entre pastos altos, acuarela de Leonardo Calcagno.",
+      "en": "Wild white daisies among tall grasses, watercolor by Leonardo Calcagno."
+    },
+    "coverW": 1038,
+    "coverH": 1440
+  },
+  {
+    "id": "beagle",
+    "name": {
+      "es": "HMS Beagle",
+      "en": "HMS Beagle"
+    },
+    "description": {
+      "es": "Fitz Roy, el Beagle y la navegación en los mares del sur. Serie limitada de diez obras.",
+      "en": "Fitz Roy, the Beagle and sailing the southern seas. A limited series of ten works."
+    },
+    "status": "upcoming",
+    "limit": 10
+  }
+];
+
 window.WORKS = [
   {
     "id": "01",
@@ -30,7 +128,8 @@ window.WORKS = [
       "#5f5f60",
       "#4c4a49",
       "#181512"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "02",
@@ -63,7 +162,8 @@ window.WORKS = [
       "#5f4b3a",
       "#686158",
       "#afa797"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "03",
@@ -96,7 +196,8 @@ window.WORKS = [
       "#888f99",
       "#a8acb7",
       "#788086"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "04",
@@ -129,7 +230,8 @@ window.WORKS = [
       "#746d61",
       "#4f463a",
       "#978f81"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "05",
@@ -162,7 +264,8 @@ window.WORKS = [
       "#a98d6d",
       "#b9aea0",
       "#56493e"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "06",
@@ -195,13 +298,14 @@ window.WORKS = [
       "#352519",
       "#aca491",
       "#7f5a30"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "07",
     "status": "disponible",
     "technique": "acuarela",
-    "subject": "marina",
+    "subject": "maquinaria",
     "src": "images/works/07",
     "w": 1014,
     "h": 1440,
@@ -228,13 +332,14 @@ window.WORKS = [
       "#413932",
       "#89785a",
       "#918876"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "08",
     "status": "disponible",
     "technique": "acuarela",
-    "subject": "marina",
+    "subject": "maquinaria",
     "src": "images/works/08",
     "w": 1024,
     "h": 1440,
@@ -261,7 +366,8 @@ window.WORKS = [
       "#a1673d",
       "#5f3223",
       "#808685"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "09",
@@ -294,7 +400,8 @@ window.WORKS = [
       "#4b4239",
       "#83817f",
       "#1e1916"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "10",
@@ -327,7 +434,8 @@ window.WORKS = [
       "#786756",
       "#b0a89c",
       "#625142"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "11",
@@ -360,13 +468,14 @@ window.WORKS = [
       "#b4a584",
       "#736555",
       "#888177"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "12",
     "status": "disponible",
     "technique": "acuarela",
-    "subject": "marina",
+    "subject": "maquinaria",
     "src": "images/works/12",
     "w": 997,
     "h": 1440,
@@ -393,7 +502,8 @@ window.WORKS = [
       "#706659",
       "#41342a",
       "#81807d"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "13",
@@ -426,7 +536,8 @@ window.WORKS = [
       "#72604d",
       "#b19e82",
       "#bfb096"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "14",
@@ -459,7 +570,8 @@ window.WORKS = [
       "#837560",
       "#978e7e",
       "#4a3c2e"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "15",
@@ -492,7 +604,8 @@ window.WORKS = [
       "#3d332b",
       "#564c3f",
       "#696157"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "16",
@@ -525,13 +638,14 @@ window.WORKS = [
       "#a07c52",
       "#503b2a",
       "#b8ac99"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "17",
     "status": "disponible",
     "technique": "acuarela",
-    "subject": "marina",
+    "subject": "maquinaria",
     "src": "images/works/17",
     "w": 1031,
     "h": 1440,
@@ -558,7 +672,8 @@ window.WORKS = [
       "#9e9586",
       "#797264",
       "#655e4f"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "18",
@@ -591,13 +706,14 @@ window.WORKS = [
       "#9a8c7f",
       "#726354",
       "#9d8568"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "19",
     "status": "disponible",
     "technique": "acuarela",
-    "subject": "marina",
+    "subject": "maquinaria",
     "src": "images/works/19",
     "w": 997,
     "h": 1440,
@@ -624,7 +740,8 @@ window.WORKS = [
       "#574f44",
       "#7c7569",
       "#868685"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "20",
@@ -657,7 +774,8 @@ window.WORKS = [
       "#241c17",
       "#5e584c",
       "#7d7b72"
-    ]
+    ],
+    "collection": "maquinas"
   },
   {
     "id": "faro",
@@ -695,7 +813,8 @@ window.WORKS = [
       "#5d646c",
       "#2a303c",
       "#39404c"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "saliendo-a-pescar",
@@ -732,7 +851,8 @@ window.WORKS = [
       "#4f6760",
       "#8a9c97",
       "#a1acad"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "veleros-en-la-niebla",
@@ -774,7 +894,8 @@ window.WORKS = [
       "#818c95",
       "#8e99a2",
       "#758089"
-    ]
+    ],
+    "collection": "marinas"
   },
   {
     "id": "granja",
@@ -808,7 +929,8 @@ window.WORKS = [
       "#696258",
       "#564e44",
       "#413930"
-    ]
+    ],
+    "collection": "botanico"
   },
   {
     "id": "flores-silvestres",
@@ -842,6 +964,7 @@ window.WORKS = [
       "#858778",
       "#707266",
       "#414241"
-    ]
+    ],
+    "collection": "flores"
   }
 ];

@@ -3,22 +3,23 @@
 	<head>
 		<script>document.documentElement.classList.add("js");</script>
 		<script src="assets/js/lang-boot.js?v=9f2a1ff2"></script>
-		<title data-i18n="gallery_page_title">Galería — Obra original en acuarela y tinta | The Ink Engine</title>
+		<title data-i18n="gallery_page_title">Colecciones — Obra original de Leonardo Calcagno | The Ink Engine</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" data-i18n-content="gallery_page_description" content="Obra original en acuarela y tinta sobre papel. Estudios de puerto, hierro y agua del taller The Ink Engine." />
+		<meta name="description" data-i18n-content="gallery_page_description" content="Colecciones de obra original de Leonardo Calcagno: marinas, botánico, máquinas, flores y HMS Beagle, la serie limitada sobre Fitz Roy y la navegación en el sur. Acuarela y tinta sobre papel en The Ink Engine." />
 		<link rel="canonical" href="https://theinkengine.art/gallery.html" />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://theinkengine.art/gallery.html" />
-		<meta property="og:title" data-i18n-content="gallery_page_title" content="Galería — Obra original en acuarela y tinta | The Ink Engine" />
-		<meta property="og:description" data-i18n-content="gallery_page_og_description" content="Obra original en acuarela y tinta sobre papel. Estudios de puerto, hierro y agua." />
+		<meta property="og:title" data-i18n-content="gallery_page_title" content="Colecciones — Obra original de Leonardo Calcagno | The Ink Engine" />
+		<meta property="og:description" data-i18n-content="gallery_page_og_description" content="Marinas, botánico, máquinas, flores y HMS Beagle: obra original de Leonardo Calcagno en acuarela y tinta." />
 		<meta property="og:image" content="https://theinkengine.art/images/gallery/og-cover.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" />
-		<link rel="stylesheet" href="assets/css/site.css?v=b7105af6" />
+		<link rel="stylesheet" href="assets/css/site.css?v=501e22a1" />
 		<link rel="stylesheet" href="assets/css/gallery.css?v=b7d4a190" />
+		<link rel="stylesheet" href="assets/css/collections.css?v=d6d9a31c" />
 		<link rel="stylesheet" href="assets/css/lang.css?v=a5ab0f25" />
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV3L4K3BGD"></script>
@@ -61,9 +62,9 @@
 				</picture>
 				<div class="gallery-cover__veil" aria-hidden="true"></div>
 				<div class="gallery-cover__content">
-					<p class="eyebrow" data-i18n="gallery_eyebrow">02 — Galería</p>
+					<p class="eyebrow" data-i18n="gallery_eyebrow">02 — Colecciones</p>
 					<h1 id="gallery-title" data-i18n="gallery_title">Máquinas que recuerdan, mares que insisten.</h1>
-					<p class="lede" data-i18n="gallery_page_lede">Hay un momento en que el hierro recuerda el agua y el papel empieza a sostenerlo. Estas son las obras que salieron del taller: originales en acuarela y tinta, fotografiados y medidos una por una. Cada disponible muestra su precio y se compra directo desde su ficha.</p>
+					<p class="lede" data-i18n="gallery_page_lede">La obra del taller, ordenada en cinco colecciones: marinas, botánico, máquinas, flores y HMS Beagle. Cada colección tiene su propia página; entrá por la que te llame y mirá las piezas una por una. La serie del Beagle, limitada a diez obras, llega próximamente.</p>
 				</div>
 			</section>
 
@@ -78,92 +79,21 @@
 				</div>
 			</div>
 
-			<section class="section section--light gallery-index" aria-labelledby="gallery-works-title">
+			<section class="section gallery-collections" id="colecciones" aria-labelledby="collections-title">
 				<div class="wrap">
 					<div class="section-head" data-reveal>
-						<p class="eyebrow" data-i18n="gallery_index_eyebrow">Obra</p>
-						<h2 id="gallery-works-title" data-i18n="gallery_subtitle">Estudios sobre papel</h2>
-						<p data-i18n="gallery_index_note">Piezas únicas. Técnica y medidas exactas en cada ficha.</p>
+						<p class="eyebrow" data-i18n="collections_eyebrow">Colecciones</p>
+						<h2 id="collections-title" data-i18n="collections_title">Elegí por dónde entrar.</h2>
+						<p data-i18n="collections_note">Cinco colecciones, cada una con su página. Cuatro están abiertas y siguen creciendo; la quinta, HMS Beagle, es una serie limitada de diez obras que llega próximamente.</p>
 					</div>
-					<div class="works-filters" role="group" aria-label="Filtros">
-						<button type="button" class="works-filter is-active" data-filter="all" data-i18n="filter_all">Todos</button>
-						<button type="button" class="works-filter" data-filter="status" data-value="disponible" data-i18n="filter_disponible">Disponible</button>
-						<button type="button" class="works-filter" data-filter="status" data-value="reservado" data-i18n="filter_reservado">Reservado</button>
-						<button type="button" class="works-filter" data-filter="status" data-value="vendido" data-i18n="filter_vendido">Vendido</button>
-						<button type="button" class="works-filter" data-filter="technique" data-value="acuarela" data-i18n="filter_acuarela">Acuarela</button>
-						<button type="button" class="works-filter" data-filter="technique" data-value="oleo" data-i18n="filter_oleo">Óleo</button>
-						<button type="button" class="works-filter" data-filter="technique" data-value="pastel" data-i18n="filter_pastel">Pastel</button>
-						<button type="button" class="works-filter" data-filter="technique" data-value="digital" data-i18n="filter_digital">Digital</button>
-						<button type="button" class="works-filter" data-filter="technique" data-value="mixta" data-i18n="filter_mixta">Mixta</button>
-						<button type="button" class="works-filter" data-filter="subject" data-value="marina" data-i18n="filter_marina">Marina</button>
-						<button type="button" class="works-filter" data-filter="subject" data-value="maquinaria" data-i18n="filter_maquinaria">Maquinaria</button>
-						<button type="button" class="works-filter" data-filter="subject" data-value="botanica" data-i18n="filter_botanica">Botánica</button>
-						<button type="button" class="works-filter" data-filter="subject" data-value="otro" data-i18n="filter_otro">Otro</button>
-					</div>
-					<div id="works-grid" class="works-grid"></div>
-					<p class="gallery-note" data-i18n="gallery_more_photos">¿Querés verla mejor antes de decidir? Escribime y te mando más fotos de la obra que te interesa: detalles de cerca, el reverso, otra luz o una toma nueva. Quiero que la veas bien y que elijas con seguridad.</p>
-					<p class="gallery-note" data-i18n="gallery_coming">El archivo del taller es más grande que esta página: hay muchas obras disponibles que todavía no están en línea. Iré incorporando nuevas piezas con el tiempo. Mientras tanto, podés revisar mi Instagram anterior, <a href="https://www.instagram.com/leocalcagnoart/" target="_blank" rel="noopener">@leocalcagnoart</a>, o <a href="https://www.instagram.com/theinkengine/" target="_blank" rel="noopener">@theinkengine</a>: quizá encuentres ahí algo que todavía no subí al sitio. Si buscás una obra en particular, escribime.</p>
+					<div class="collections-grid" id="collections-grid" data-collections="full" data-reveal></div>
 				</div>
 			</section>
 		</main>
 
-		<dialog class="book-dialog" id="acquisition-dialog" aria-labelledby="acquisition-title">
-			<form class="book-form" id="acquisition-form" novalidate>
-				<div class="book-form__head">
-					<p class="eyebrow" data-i18n="acquisition_eyebrow">Compra de obra</p>
-					<h2 id="acquisition-title" data-i18n="acquisition_title">Comprar esta obra</h2>
-					<p class="book-form__option" data-i18n="acquisition_lede">Completá tus datos para coordinar el pago, el envío y el certificado de autenticidad.</p>
-					<p class="book-form__option"><span data-i18n="acquisition_work_label">Obra</span>: <strong id="acquisition-work-label"></strong></p>
-					<p class="book-form__option"><span data-i18n="acquisition_price_label">Precio</span>: <strong id="acquisition-price-value">—</strong></p>
-					<p class="book-form__option" data-i18n="acquisition_price_note">El envío y las formas de pago se coordinan por correo.</p>
-					<p class="book-form__option" data-i18n="acquisition_fx_note">En Argentina los precios y el cobro son en Pesos Argentinos; resto del mundo en USD.</p>
-					<p class="book-form__option" data-i18n="acquisition_more_photos">Antes de decidir, puedo enviarte más fotos o una toma nueva de esta obra: detalles, el reverso, otra luz. Pedímelo en el mensaje y te lo mando.</p>
-				</div>
-				<input type="checkbox" name="botcheck" id="acquisition-botcheck" class="book-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
-				<input type="hidden" name="work" id="acquisition-work" value="" />
-				<label class="book-field">
-					<span data-i18n="book_name">Nombre</span>
-					<input type="text" name="name" autocomplete="name" maxlength="80" minlength="2" required />
-				</label>
-				<label class="book-field">
-					<span data-i18n="book_email">Email</span>
-					<input type="email" name="email" autocomplete="email" maxlength="254" required />
-				</label>
-				<label class="book-field">
-					<span data-i18n="acquisition_country">País y ciudad</span>
-					<input type="text" name="country" autocomplete="country-name" maxlength="100" required aria-required="true" />
-				</label>
-				<label class="book-field">
-					<span data-i18n="acquisition_delivery">Entrega</span>
-					<select name="delivery" required aria-required="true">
-						<option value="" data-i18n="acquisition_delivery_0">Elegí una opción</option>
-						<option value="shipping" data-i18n="acquisition_delivery_1">Envío a domicilio</option>
-						<option value="pickup" data-i18n="acquisition_delivery_2">Retiro en el taller</option>
-						<option value="arrange" data-i18n="acquisition_delivery_3">A coordinar</option>
-					</select>
-				</label>
-				<label class="book-field book-field--full">
-					<span data-i18n="acquisition_message">Compra o instrucciones de entrega</span>
-					<textarea name="message" rows="3" maxlength="1500"></textarea>
-				</label>
-				<label class="book-field book-field--full">
-					<span data-i18n="acquisition_code">Código de descuento (opcional)</span>
-					<input type="text" name="code" id="acquisition-code" maxlength="20" placeholder="INK-XXXXXXXXXX" autocomplete="off" spellcheck="false" />
-					<span class="book-field__hint" data-i18n="acquisition_code_help">Si tenés un código, ingresalo acá: se aplica al instante sobre el precio final.</span>
-				</label>
-				<p class="book-form__status" id="acquisition-code-status" aria-live="polite"></p>
-				<div class="book-form__actions">
-					<button type="submit" class="button button--solid" id="acquisition-submit" data-i18n="acquisition_submit">Comprar</button>
-					<button type="button" class="button" id="acquisition-cancel" data-i18n="book_cancel">Cancelar</button>
-				</div>
-				<p class="book-form__status" id="acquisition-status" role="status" aria-live="polite"></p>
-				<p class="book-form__note" data-i18n="book_note">Respondo personalmente a tu correo, normalmente dentro de 24 horas.</p>
-				<button type="button" class="book-dialog__close" id="acquisition-close" data-i18n-aria-label="book_close" aria-label="Cerrar">&times;</button>
-			</form>
-		</dialog>
-
 		<footer class="site-foot">
 			<div class="site-foot__inner wrap">
+				<p class="site-foot__byline" data-i18n="footer_byline">El trabajo es del artista <strong>Leo Calcagno</strong>.</p>
 				<p data-i18n="footer_p">Obra original y ediciones firmadas de diez ejemplares. Sigue el trabajo diario &mdash; papel húmedo, errores y alguna que otra buena línea.</p>
 				<p class="icons">
 					<a href="https://www.instagram.com/theinkengine/">Instagram</a>
@@ -174,27 +104,10 @@
 			</div>
 		</footer>
 
-		<dialog id="works-lightbox" class="works-lightbox" data-i18n-aria-label="lightbox_aria" aria-label="Visor de obras">
-			<figure>
-				<img src="" alt="" width="1440" height="1440" />
-				<figcaption></figcaption>
-			</figure>
-			<button type="button" class="prev" data-i18n-aria-label="lightbox_prev" aria-label="Obra anterior">&#8592;</button>
-			<button type="button" class="next" data-i18n-aria-label="lightbox_next" aria-label="Obra siguiente">&#8594;</button>
-			<button type="button" class="close" data-i18n-aria-label="lightbox_close" data-i18n="lightbox_close_text" aria-label="Cerrar visor">Cerrar</button>
-			<p class="counter" aria-live="polite"></p>
-			<p class="works-lightbox__more" data-i18n="lightbox_more_photos">¿Necesitás verla mejor? Escribime y te mando más fotos: detalles, el reverso o una toma nueva. Quiero que la veas bien antes de decidir.</p>
-		</dialog>
-
-		<script src="assets/js/site-config.js?v=628c3d00"></script>
-		<script src="assets/js/form-utils.js?v=3a2b953a"></script>
-		<script src="assets/data/translations.js?v=8c5f1e2a"></script>
-		<script src="assets/js/lang.js?v=4a7c506e"></script>
-		<script src="assets/js/works-data.js?v=3e8a5d7c"></script>
-		<script src="assets/data/prices.js?v=f4efd880"></script>
-		<script src="assets/js/fx.js?v=461726e3"></script>
-		<script src="assets/js/coupon.js?v=1001f698"></script>
-		<script src="assets/js/works.js?v=9c1f4b62"></script>
+		<script src="assets/data/translations.js?v=38effae6"></script>
+		<script src="assets/js/lang.js?v=9cefe752"></script>
+		<script src="assets/js/works-data.js?v=77bd5fcd"></script>
+		<script src="assets/js/collections.js?v=fcaaa78b"></script>
 
 		<script type="module">
 			const head = document.querySelector(".site-head");
@@ -225,344 +138,6 @@
 					if (!fired) { items.forEach((el) => el.classList.add("is-visible")); }
 				}, 2000);
 			}
-		</script>
-
-		<script>
-			(function () {
-				var dialog = document.getElementById("acquisition-dialog");
-				var form = document.getElementById("acquisition-form");
-				var closeBtn = document.getElementById("acquisition-close");
-				var cancelBtn = document.getElementById("acquisition-cancel");
-				var statusEl = document.getElementById("acquisition-status");
-				var workLabelEl = document.getElementById("acquisition-work-label");
-				var priceEl = document.getElementById("acquisition-price-value");
-				var selectedWork = null;
-				var lastOpener = null;
-				if (!dialog || !form) return;
-
-				function currentLang() {
-					return document.documentElement.lang === "en" ? "en" : "es";
-				}
-
-				function dict() {
-					return window.INK_CURRENT_DICT || {};
-				}
-
-				function text(key, fallback) {
-					var value = dict()[key];
-					return value || fallback;
-				}
-
-				function pick(value, lang) {
-					if (value && typeof value === "object") {
-						return value[lang] || value.es || value.en || "";
-					}
-					return value || "";
-				}
-
-				function workLabel(work, lang) {
-					if (!work) return "";
-					var parts = [pick(work.title, lang)];
-					var medium = pick(work.medium, lang);
-					var dimensions = pick(work.dimensions, lang);
-					if (medium) parts.push(medium);
-					if (dimensions) parts.push(dimensions);
-					return parts.filter(Boolean).join(" · ");
-				}
-
-				function priceLabel(work, lang) {
-					var price = work && pick(work.price, lang);
-					if (!price) return text("acquisition_price_value", "—");
-					if (window.INK_COUPON && window.INK_COUPON.pct() && work.priceValue) {
-						return price + " → " + window.INK_COUPON.formatUsd(work.priceValue) +
-							" (−" + window.INK_COUPON.pct() + "%)";
-					}
-					return price;
-				}
-
-				function refreshSummary() {
-					if (!selectedWork) return;
-					var lang = currentLang();
-					if (workLabelEl) workLabelEl.textContent = workLabel(selectedWork, lang);
-					if (priceEl) priceEl.textContent = priceLabel(selectedWork, lang);
-				}
-
-				function focusOpener() {
-					if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
-				}
-
-				function openDialog(index, opener) {
-					var works = window.WORKS || [];
-					selectedWork = works[index] || null;
-					if (!selectedWork) return;
-					lastOpener = opener || null;
-					form.reset();
-					if (statusEl) statusEl.textContent = "";
-					if (codeInput) {
-						codeInput.value = window.INK_COUPON ? window.INK_COUPON.code() : "";
-					}
-					if (codeStatus) {
-						codeStatus.textContent = (window.INK_COUPON && window.INK_COUPON.pct())
-							? "−" + window.INK_COUPON.pct() + "%"
-							: "";
-					}
-					refreshSummary();
-					if (typeof dialog.showModal === "function") {
-						dialog.showModal();
-					} else {
-						dialog.setAttribute("open", "");
-					}
-					var first = form.querySelector('input[name="name"]');
-					if (first) first.focus();
-				}
-
-				function closeDialog() {
-					if (typeof dialog.close === "function") {
-						dialog.close();
-					} else {
-						dialog.removeAttribute("open");
-					}
-					focusOpener();
-				}
-
-				document.addEventListener("ink:acquire", function (event) {
-					var detail = event.detail || {};
-					openDialog(detail.index, detail.opener);
-				});
-				var codeInput = document.getElementById("acquisition-code");
-				var codeStatus = document.getElementById("acquisition-code-status");
-
-				function codePreview(record) {
-					if (!codeStatus) return;
-					if (record && selectedWork && selectedWork.priceValue && window.INK_COUPON) {
-						codeStatus.textContent = (currentLang() === "en" ? "Price with code: " : "Precio con código: ") +
-							window.INK_COUPON.formatUsd(selectedWork.priceValue) + " (−" + record.pct + "%)";
-					} else {
-						codeStatus.textContent = currentLang() === "en" ? "Invalid or expired code." : "Código inválido o vencido.";
-					}
-				}
-
-				function applyCode() {
-					if (!codeInput || !window.INK_COUPON) return;
-					var typed = codeInput.value.trim();
-					if (!typed) {
-						window.INK_COUPON.clear();
-						if (codeStatus) codeStatus.textContent = "";
-						refreshSummary();
-						return;
-					}
-					window.INK_COUPON.validate(typed).then(function (record) {
-						if (record) {
-							window.INK_COUPON.apply(record);
-							codeInput.value = record.code;
-							codePreview(record);
-						} else {
-							window.INK_COUPON.clear();
-							codePreview(null);
-						}
-						refreshSummary();
-					});
-				}
-
-				var codeTimer = null;
-				function applyCodeSoon() {
-					if (!codeInput) return;
-					var canonical = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-					clearTimeout(codeTimer);
-					if (canonical.length < 13) return;
-					codeTimer = setTimeout(applyCode, 400);
-				}
-
-				if (codeInput) {
-					codeInput.addEventListener("blur", applyCode);
-					codeInput.addEventListener("input", applyCodeSoon);
-				}
-				document.addEventListener("inkcoupon:change", refreshSummary);
-				if (closeBtn) closeBtn.addEventListener("click", closeDialog);
-				if (cancelBtn) cancelBtn.addEventListener("click", closeDialog);
-				dialog.addEventListener("click", function (event) {
-					if (event.target === dialog) closeDialog();
-				});
-				dialog.addEventListener("close", function () {
-					if (window.INK_COUPON) window.INK_COUPON.clear();
-					if (codeInput) codeInput.value = "";
-					if (codeStatus) codeStatus.textContent = "";
-					focusOpener();
-				});
-				new MutationObserver(refreshSummary).observe(document.documentElement, {
-					attributes: true,
-					attributeFilter: ["lang"]
-				});
-
-				form.addEventListener("submit", function (event) {
-					event.preventDefault();
-					var honeypot = form.querySelector('[name="botcheck"]');
-					if (honeypot && honeypot.checked) return;
-					var lang = currentLang();
-					if (!selectedWork) {
-						if (statusEl) {
-							statusEl.textContent = text("acquisition_invalid", lang === "en" ? "Please choose a work first." : "Elegí una obra primero.");
-						}
-						return;
-					}
-					if (!form.checkValidity()) {
-						if (statusEl) {
-							statusEl.textContent = text("acquisition_invalid", lang === "en" ? "Please check the required fields." : "Revisá los campos obligatorios.");
-						}
-						var invalid = form.querySelector(":invalid");
-						if (invalid) invalid.focus();
-						return;
-					}
-
-					var F = window.INK_FORMS || {};
-					var clean = F.cleanText || function (value, maxLength) { return String(value == null ? "" : value).trim().slice(0, maxLength || 0); };
-					var cleanEmail = F.cleanEmail || function (value) { return clean(value, 254).replace(/\s+/g, ""); };
-					var isEmail = F.isEmail || function (value) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value); };
-
-					var emailInput = form.elements["email"];
-					var emailValue = cleanEmail(emailInput ? emailInput.value : "");
-					if (!isEmail(emailValue)) {
-						if (statusEl) {
-							statusEl.textContent = text("acquisition_invalid", lang === "en" ? "Please check the required fields." : "Revisá los campos obligatorios.");
-						}
-						if (emailInput) emailInput.focus();
-						return;
-					}
-					if (emailInput) emailInput.value = emailValue;
-
-					var work = selectedWork;
-					var workTitle = pick(work.title, lang) || (lang === "en" ? "Work" : "Obra");
-					var workValue = clean(workLabel(work, lang), 300, false);
-					var workPrice = priceLabel(work, lang);
-					var workInput = form.elements["work"];
-					if (workInput) workInput.value = workValue;
-
-					var delivery = form.elements["delivery"];
-					var deliveryValue = "";
-					if (delivery && delivery.value && delivery.selectedOptions && delivery.selectedOptions[0]) {
-						deliveryValue = clean(delivery.selectedOptions[0].textContent, 80, false);
-					}
-
-					var lines = [
-						lang === "en" ? "Hello," : "Hola,",
-						"",
-						lang === "en" ? "I would like to buy this work:" : "Quiero comprar esta obra:",
-						"",
-						lang === "en" ? "Purchase details:" : "Datos de la compra:",
-						"· " + text("acquisition_work_label", lang === "en" ? "Work" : "Obra") + ": " + workValue,
-						"· " + text("acquisition_price_label", lang === "en" ? "Price" : "Precio") + ": " + workPrice
-					];
-					[
-						["name", "book_name", lang === "en" ? "Name" : "Nombre", 80],
-						["email", "book_email", "Email", 254],
-						["country", "acquisition_country", lang === "en" ? "Country and city" : "País y ciudad", 100]
-					].forEach(function (field) {
-						var input = form.elements[field[0]];
-						var value = input ? clean(input.value, field[3], false) : "";
-						if (input) input.value = value;
-						if (value) {
-							lines.push("· " + text(field[1], field[2]) + ": " + value);
-						}
-					});
-					var nameValue = form.elements["name"] ? form.elements["name"].value : "";
-					var countryValue = form.elements["country"] ? form.elements["country"].value : "";
-					var missingField = !nameValue ? form.elements["name"] : (!countryValue ? form.elements["country"] : (!deliveryValue ? delivery : null));
-					if (missingField) {
-						if (statusEl) {
-							statusEl.textContent = text("acquisition_invalid", lang === "en" ? "Please check the required fields." : "Revisá los campos obligatorios.");
-						}
-						missingField.focus();
-						return;
-					}
-					if (deliveryValue) {
-						lines.push("· " + text("acquisition_delivery", lang === "en" ? "Delivery" : "Entrega") + ": " + deliveryValue);
-					}
-					var couponCode = window.INK_COUPON ? window.INK_COUPON.code() : "";
-					var couponPct = window.INK_COUPON ? window.INK_COUPON.pct() : 0;
-					if (couponCode && couponPct) {
-						lines.push("· " + (lang === "en" ? "Discount code" : "Código de descuento") + ": " + couponCode + " (−" + couponPct + "%)");
-					}
-					var message = form.elements["message"];
-					var messageValue = message ? clean(message.value, 1500, true) : "";
-					if (message) message.value = messageValue;
-					if (messageValue) {
-						lines.push("· " + text("acquisition_message", lang === "en" ? "Purchase or delivery instructions" : "Compra o instrucciones de entrega") + ": " + messageValue);
-					}
-					lines.push("", lang === "en" ? "Thank you." : "Gracias.");
-
-					var subject = (lang === "en" ? "Purchase" : "Compra") + " — " + workTitle + " — The Ink Engine";
-					var submitBtn = form.querySelector('button[type="submit"]');
-					var originalLabel = submitBtn ? submitBtn.textContent : "";
-					var accessKey = (window.INK_CONFIG || {}).web3formsKey;
-
-					function setBusy(busy) {
-						if (!submitBtn) return;
-						submitBtn.disabled = busy;
-						submitBtn.textContent = busy ? text("book_sending", lang === "en" ? "Sending…" : "Enviando…") : originalLabel;
-					}
-
-					if (!accessKey) {
-						if (statusEl) {
-							statusEl.textContent = text("book_mailto", lang === "en" ? "Opening your email app…" : "Abriendo tu aplicación de correo…");
-						}
-						if (window.INK_ANALYTICS) {
-							window.INK_ANALYTICS.formMailto("gallery_inquiry", { work: workTitle });
-						}
-						window.location.href = "mailto:theinkengine@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\r\n"));
-						return;
-					}
-
-					if (statusEl) statusEl.textContent = text("book_sending", lang === "en" ? "Sending…" : "Enviando…");
-					setBusy(true);
-
-					fetch("https://api.web3forms.com/submit", {
-						method: "POST",
-						headers: {
-							"Content-Type": "application/json",
-							"Accept": "application/json"
-						},
-						body: JSON.stringify({
-							access_key: accessKey,
-							subject: subject,
-							from_name: "The Ink Engine",
-							replyto: emailValue,
-							name: (form.elements["name"] || {}).value || "",
-							email: emailValue,
-							country: (form.elements["country"] || {}).value || "",
-							delivery: deliveryValue,
-							work: workValue,
-							price: workPrice,
-							discount_code: couponCode,
-							discount_pct: couponPct,
-							message: lines.join("\n")
-						})
-					}).then(function (response) {
-						return response.json();
-					}).then(function (data) {
-						if (!data || !data.success) {
-							throw new Error((data && data.message) || "send failed");
-						}
-						form.reset();
-						if (window.INK_COUPON) window.INK_COUPON.clear();
-						if (codeStatus) codeStatus.textContent = "";
-						if (statusEl) {
-							statusEl.textContent = text("book_success", lang === "en" ? "Done. Your purchase request arrived; I'll reply to your email." : "Listo. Tu solicitud de compra llegó; te respondo a tu correo.");
-						}
-						if (window.INK_ANALYTICS) {
-							window.INK_ANALYTICS.formSuccess("gallery_inquiry", { work: workTitle, price: workPrice });
-						}
-					}).catch(function () {
-						if (statusEl) {
-							statusEl.textContent = text("book_error", lang === "en" ? "Could not send. Please try again or email theinkengine@gmail.com." : "No se pudo enviar. Probá de nuevo o escribime a theinkengine@gmail.com.");
-						}
-						if (window.INK_ANALYTICS) {
-							window.INK_ANALYTICS.formError("gallery_inquiry", { work: workTitle });
-						}
-					}).then(function () {
-						setBusy(false);
-					});
-				});
-			})();
 		</script>
 			<script src="assets/js/analytics.js?v=901cf816"></script>
 </body>

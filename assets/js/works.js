@@ -31,19 +31,17 @@
 	applyPriceTable();
 
 	var works = window.WORKS || [];
-	var ASSET_V = "a9f3c72e";
+	var ASSET_V = "28dd7fa7";
 	var grid = document.getElementById("works-grid");
 	var dialog = document.getElementById("works-lightbox");
 	var yearEl = document.getElementById("year");
 	if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
 	if (!grid || !dialog || !works.length) { return; }
 
-	if (works.length === 1) { grid.classList.add("works-grid--single"); }
-
-	var img = dialog.querySelector("img");
-	var caption = dialog.querySelector("figcaption");
-	var counter = dialog.querySelector(".counter");
+	/* Cada subpágina de colección declara su id en #works-grid[data-collection]. */
+	var pageCollection = grid.getAttribute("data-collection") || "";
 	var current = 0;
+	var visible = [];
 	var trigger = null;
 
 	function currentLang() {
@@ -61,7 +59,7 @@
 
 	function dict(key, fallback) {
 		var value = (window.INK_CURRENT_DICT || {})[key];
-		return value || fallback;
+		return value !== undefined && value !== null && value !== "" ? value : fallback;
 	}
 
 	var TAG_LABELS = {
@@ -80,38 +78,40 @@
 		subject: {
 			marina: { es: "Marina", en: "Seascape" },
 			maquinaria: { es: "Maquinaria", en: "Machinery" },
-			botanica: { es: "Botánica", en: "Botanical" },
-			otro: { es: "Otro", en: "Other" }
+			botanica: { es: "Botánica", en: "Botanical" }
 		}
 	};
 
 	var CLOSED_STATUSES = { reservado: true, vendido: true };
-	var filters = { status: "", technique: "", subject: "" };
+	var filters = { status: "", technique: "" };
 
 	function filteredIndices() {
 		var result = [];
 		works.forEach(function (work, i) {
+			if (pageCollection && work.collection !== pageCollection) { return; }
 			if (filters.status && work.status !== filters.status) { return; }
 			if (filters.technique && work.technique !== filters.technique) { return; }
-			if (filters.subject && work.subject !== filters.subject) { return; }
 			result.push(i);
 		});
 		return result;
 	}
 
 	function updateFilterButtons() {
-		var allActive = !filters.status && !filters.technique && !filters.subject;
 		document.querySelectorAll(".works-filter").forEach(function (btn) {
 			var ft = btn.dataset.filter;
+			if (!ft || ft === "fx") { return; }
 			var val = btn.dataset.value || "";
-			var active = false;
-			if (ft === "all") { active = allActive; }
-			else { active = filters[ft] === val; }
+			var active = ft === "all"
+				? (!filters.status && !filters.technique)
+				: (filters[ft] === val);
 			btn.classList.toggle("is-active", active);
 		});
 	}
 
-	function asset(url) { return url + "?v=" + ASSET_V; }
+	/* En las subpáginas (/galeria/*.html) los assets de obra se resuelven con "../". */
+	var ASSET_BASE = /(^|\/)galeria\//.test(window.location.pathname) ? "../" : "";
+
+	function asset(url) { return ASSET_BASE + url + "?v=" + ASSET_V; }
 
 	function tagLabel(category, value, lang) {
 		if (!value) { return ""; }
@@ -202,6 +202,7 @@
 		var lang = currentLang();
 		grid.innerHTML = "";
 		var indices = filteredIndices();
+		visible = indices.slice();
 		if (indices.length === 1) { grid.classList.add("works-grid--single"); }
 		else { grid.classList.remove("works-grid--single"); }
 		indices.forEach(function (index, i) {
@@ -290,9 +291,11 @@
 		}
 	}
 
-	function render(index) {
-		current = (index + works.length) % works.length;
-		var work = works[current];
+	function render(position) {
+		if (!visible.length) { return; }
+		current = ((position % visible.length) + visible.length) % visible.length;
+		var workIndex = visible[current];
+		var work = works[workIndex];
 		var lang = currentLang();
 		img.src = asset(work.src + "-1440.webp");
 		img.alt = pick(work.alt, lang);
@@ -315,17 +318,24 @@
 			note.textContent = pick(work.note, lang);
 			caption.appendChild(note);
 		}
-		counter.textContent = pad(current + 1) + " / " + pad(works.length);
+		counter.textContent = pad(current + 1) + " / " + pad(visible.length);
 	}
 
 	function open(index, opener) {
 		trigger = opener;
-		render(index);
+		var position = visible.indexOf(index);
+		if (position < 0) {
+			visible = filteredIndices();
+			position = visible.indexOf(index);
+		}
+		render(position);
 		if (window.INK_ANALYTICS) {
-			var work = works[current];
+			var workIndex = visible[current];
+			var work = works[workIndex];
 			window.INK_ANALYTICS.track("gallery_open", {
 				work: pick(work.title, currentLang()),
-				work_index: current
+				work_index: workIndex,
+				collection: pageCollection
 			});
 		}
 		if (typeof dialog.showModal === "function") { dialog.showModal(); }
@@ -339,13 +349,18 @@
 		if (window.INK_ANALYTICS) {
 			window.INK_ANALYTICS.track("gallery_inquire", {
 				work: pick(work.title, currentLang()),
-				work_index: index
+				work_index: index,
+				collection: pageCollection
 			});
 		}
 		document.dispatchEvent(new CustomEvent("ink:acquire", {
 			detail: { index: index, work: work, opener: opener }
 		}));
 	}
+
+	var img = dialog.querySelector("img");
+	var caption = dialog.querySelector("figcaption");
+	var counter = dialog.querySelector(".counter");
 
 	grid.addEventListener("click", function (event) {
 		var acquire = event.target.closest("button.work-acquire");
@@ -374,7 +389,7 @@
 	});
 
 	dialog.addEventListener("close", function () {
-		if (trigger) { trigger.focus(); }
+		if (trigger && document.body.contains(trigger)) { trigger.focus(); }
 	});
 
 	document.addEventListener("inkfx:change", function () {
@@ -393,11 +408,11 @@
 			var btn = event.target.closest("button.works-filter");
 			if (!btn) { return; }
 			var type = btn.dataset.filter;
+			if (!type || type === "fx") { return; }
 			var value = btn.dataset.value || "";
 			if (type === "all") {
 				filters.status = "";
 				filters.technique = "";
-				filters.subject = "";
 			} else {
 				if (filters[type] === value) { filters[type] = ""; }
 				else { filters[type] = value; }
@@ -406,6 +421,7 @@
 			buildGrid();
 		});
 	}
+
 	updateFilterButtons();
 	buildGrid();
 
@@ -413,6 +429,7 @@
 		var lang = currentLang();
 		if (lang === lastLang) { return; }
 		lastLang = lang;
+		updateFilterButtons();
 		buildGrid();
 		if (dialog.open) { render(current); }
 	}).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

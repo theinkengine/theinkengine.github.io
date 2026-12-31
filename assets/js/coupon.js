@@ -1,7 +1,12 @@
 (function () {
 	"use strict";
 
-	var FILE = "assets/data/coupons.json";
+	var scriptEl = document.currentScript;
+	var ROOT = "assets/";
+	if (scriptEl && scriptEl.src) {
+		ROOT = scriptEl.src.replace(/assets\/js\/coupon\.js(\?.*)?$/i, "");
+	}
+	var FILE = ROOT + "assets/data/coupons.json";
 	var state = { code: "", pct: 0, exp: "" };
 	var dataPromise = null;
 	var banner = null;

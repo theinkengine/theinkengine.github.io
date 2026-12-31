@@ -46,7 +46,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 	if (!translations) {
 		try {
-			const res = await fetch("assets/data/translations.json");
+			const langBase = /(^|\/)galeria\//.test(window.location.pathname) ? "../" : "";
+			const res = await fetch(langBase + "assets/data/translations.json");
 			translations = await res.json();
 		} catch (e) {
 			console.error("Could not load translations", e);
